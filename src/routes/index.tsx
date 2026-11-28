@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import portrait from "@/assets/dexon_portrait.webp.asset.json";
-import { collections, projectsIn, getProject, type Collection } from "@/lib/portfolio";
+import { collections, projectsIn, type Collection } from "@/lib/portfolio";
 import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
+import { ScrollShowcase } from "@/components/site/ScrollShowcase";
 import { ProjectCard } from "@/components/site/ProjectCard";
 
 export const Route = createFileRoute("/")({
@@ -20,32 +21,32 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const forme = getProject("forme-headwear")!;
-  const everloom = getProject("everloom")!;
-  const qualify = getProject("qualifyflow")!;
-  const pocket = getProject("pocketflow")!;
   return (
     <>
-      <section className="mx-auto max-w-7xl px-6 pb-24 pt-20 md:pt-32">
-        <Reveal>
-          <p className="eyebrow">Dexon Cabreros · Selected work</p>
-          <h1 className="mt-6 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">
-            Digital products, <em className="text-muted-foreground">and the systems that connect them.</em>
-          </h1>
-          <p className="mt-8 max-w-md text-lg text-muted-foreground">Storefronts, websites and software — designed with care, built to be used.</p>
-          <a href="#collections" className="mt-10 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-opacity hover:opacity-85">
-            Explore the work ↓
-          </a>
-        </Reveal>
-
-        <Reveal delay={150} className="relative mt-20 md:mt-28">
-          <div className="relative mx-auto aspect-[16/10] max-w-6xl">
-            <Screen shot={forme.cover} priority className="absolute left-0 top-[6%] w-[58%] -rotate-2" />
-            <Screen shot={pocket.cover} className="absolute right-0 top-0 w-[52%] rotate-2" />
-            <Screen shot={everloom.cover} className="absolute bottom-0 left-[8%] hidden w-[46%] rotate-1 md:block" />
-            <Screen shot={qualify.cover} className="absolute bottom-[4%] right-[6%] z-10 w-[56%] -rotate-1 md:w-[50%]" />
-          </div>
-        </Reveal>
+      <section className="pt-16 md:pt-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="flex items-center gap-5">
+            <img src={portrait.url} alt="Portrait of Dexon Cabreros" fetchPriority="high" className="size-16 shrink-0 rounded-full object-cover md:size-20" />
+            <div className="min-w-0">
+              <p className="text-foreground">Hi, I'm Dexon.</p>
+              <p className="text-sm text-muted-foreground">I build storefronts, websites and software — from first screen to connected system.</p>
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <h1 className="mt-14 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:mt-20 md:text-8xl">
+              Digital products, <em className="text-muted-foreground">and the systems that connect them.</em>
+            </h1>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <p className="max-w-md text-lg text-muted-foreground">Storefronts, websites and software — designed with care, built to be used.</p>
+              <a href="#showcase" className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-opacity hover:opacity-85">
+                Scroll the work ↓
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <div id="showcase" className="mt-4">
+          <ScrollShowcase />
+        </div>
       </section>
 
       <section id="collections" className="scroll-mt-20 border-t border-border">
@@ -69,19 +70,6 @@ function Index() {
         <CollectionBlock key={c.slug} collection={c} />
       ))}
 
-      <section className="mx-auto max-w-7xl px-6 py-28 md:py-40">
-        <Reveal className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
-          <img src={portrait.url} alt="Portrait of Dexon Cabreros" loading="lazy" className="aspect-[4/5] w-full max-w-[320px] rounded-2xl object-cover" />
-          <div>
-            <p className="font-display text-4xl leading-tight tracking-tight text-foreground md:text-5xl">
-              I'm Dexon. I build storefronts, websites and software — <em className="text-muted-foreground">from first screen to connected system.</em>
-            </p>
-            <Link to="/about" className="mt-8 inline-flex text-sm text-foreground underline underline-offset-4">
-              About & contact
-            </Link>
-          </div>
-        </Reveal>
-      </section>
     </>
   );
 }

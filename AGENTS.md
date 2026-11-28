@@ -32,3 +32,4 @@ use the editor.
 ## Portfolio
 - All projects and collections live in src/lib/portfolio.ts; pages render from it. Why: adding a project should need only a data entry.
 - Each collection has a theme class (theme-*) in src/styles.css setting --tint/--tint-ink. Why: per-collection identity on one design system.
+- Home scroll story lives in src/components/site/ScrollShowcase.tsx: a sticky stage whose screen transforms are driven from scroll progress via direct style writes, with a static grid under reduced motion. Why: smooth scroll-linked motion without re-rendering React per frame.
