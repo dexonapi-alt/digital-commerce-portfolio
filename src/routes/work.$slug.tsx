@@ -67,7 +67,7 @@ function ProjectPage() {
                 href={p.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-85"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-85"
               >
                 Visit live site ↗
               </a>
@@ -77,9 +77,10 @@ function ProjectPage() {
                 href={p.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-muted"
               >
-                View on GitHub ↗
+                <img src="/assets/social/github.svg" alt="" className="size-4 shrink-0" />
+                <span>View on GitHub ↗</span>
               </a>
             )}
           </div>

@@ -47,14 +47,15 @@ export function TrustVideoSection() {
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-background/15 bg-foreground shadow-[var(--shadow-frame)]">
             <video
               ref={videoRef}
-              src={videoUrl}
               poster={thumbnailUrl}
               controls={hasStarted}
               playsInline
               preload="metadata"
               onPlay={() => setHasStarted(true)}
               className="h-full w-full object-cover"
-            />
+            >
+              <source src={videoUrl} type="video/mp4" />
+            </video>
 
             {!hasStarted && (
               <button

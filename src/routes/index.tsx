@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
 import { ScrollShowcase } from "@/components/site/ScrollShowcase";
 import { ProjectCard } from "@/components/site/ProjectCard";
+import { RepoHoverBubble } from "@/components/site/RepoHoverBubble";
 import { ExperienceSection } from "@/components/site/ExperienceSection";
 import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
 import { TrustVideoSection } from "@/components/site/TrustVideoSection";
@@ -153,11 +154,16 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
             <CollectionHeader c={c} dark />
           </Reveal>
           <Reveal delay={100} className="mt-16 grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
-            <Link to="/work/$slug" params={{ slug: first.slug }} className="group block">
+            <Link
+              to="/work/$slug"
+              params={{ slug: first.slug }}
+              className="group group/image relative block"
+            >
               <Screen
                 shot={first.cover}
                 className="transition-transform duration-700 group-hover:-translate-y-1"
               />
+              {first.repoUrl && <RepoHoverBubble />}
             </Link>
             <div>
               <h3 className="font-display text-4xl text-background">{first.name}</h3>
@@ -198,12 +204,13 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
           <Link
             to="/work/$slug"
             params={{ slug: first.slug }}
-            className="group order-1 block rounded-2xl bg-tint p-4 md:order-2 md:p-10"
+            className="group group/image relative order-1 block rounded-2xl bg-tint p-4 md:order-2 md:p-10"
           >
             <Screen
               shot={first.cover}
               className="transition-transform duration-700 group-hover:scale-[1.01]"
             />
+            {first.repoUrl && <RepoHoverBubble />}
           </Link>
         </Reveal>
       </section>

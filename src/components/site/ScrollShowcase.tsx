@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { collections, projectsIn, type Project, type Collection } from "@/lib/portfolio";
+import { RepoHoverBubble } from "./RepoHoverBubble";
 import { Screen } from "./Screen";
 
 type T = { x: number; y: number; r: number; s: number };
@@ -43,8 +44,14 @@ export function ScrollShowcase() {
     return (
       <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
         {items.map(({ p }) => (
-          <Link key={p.slug} to="/work/$slug" params={{ slug: p.slug }}>
+          <Link
+            key={p.slug}
+            to="/work/$slug"
+            params={{ slug: p.slug }}
+            className="group/image relative block"
+          >
             <Screen shot={p.cover} />
+            {p.repoUrl && <RepoHoverBubble />}
           </Link>
         ))}
       </div>
@@ -92,9 +99,10 @@ export function ScrollShowcase() {
                   to="/work/$slug"
                   params={{ slug: p.slug }}
                   aria-label={`Open ${p.name}`}
-                  className={`${c.theme} block`}
+                  className={`${c.theme} group/image relative block`}
                 >
                   <Screen shot={p.cover} priority={i === 0} />
+                  {p.repoUrl && <RepoHoverBubble />}
                 </Link>
               ) : (
                 <button

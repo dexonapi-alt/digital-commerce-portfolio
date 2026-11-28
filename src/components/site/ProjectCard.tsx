@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { getCollection, type Project } from "@/lib/portfolio";
+import { RepoHoverBubble } from "./RepoHoverBubble";
 import { Screen } from "./Screen";
 
 export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
@@ -10,12 +11,13 @@ export function ProjectCard({ project, priority }: { project: Project; priority?
       params={{ slug: project.slug }}
       className={`group block ${col?.theme ?? ""}`}
     >
-      <div className="rounded-2xl bg-tint p-4 transition-transform duration-700 ease-out group-hover:-translate-y-1 md:p-8">
+      <div className="group/image relative rounded-2xl bg-tint p-4 transition-transform duration-700 ease-out group-hover:-translate-y-1 md:p-8">
         <Screen
           shot={project.cover}
           priority={priority ?? false}
           className="transition-transform duration-700 ease-out group-hover:scale-[1.01]"
         />
+        {project.repoUrl && <RepoHoverBubble />}
       </div>
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
         <div className="min-w-0">

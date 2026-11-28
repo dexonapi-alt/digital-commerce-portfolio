@@ -86,6 +86,7 @@ export const projects: Project[] = [
     platform: "Shopify",
     hosting: "Vercel",
     liveUrl: "https://forme-headwear.vercel.app/",
+    repoUrl: "https://github.com/dexonapi-alt/forme-headwear",
     cover: { src: formeHeroUrl, alt: "FORME Headwear storefront home page", kind: "wide" },
     gallery: [{ src: formeFullUrl, alt: "Full FORME Headwear storefront page", kind: "tall" }],
     notes: [
@@ -105,6 +106,7 @@ export const projects: Project[] = [
     platform: "WordPress",
     hosting: "Vercel",
     liveUrl: "https://everloom-wordpress.vercel.app/",
+    repoUrl: "https://github.com/dexonapi-alt/everloom-wordpress",
     cover: {
       src: everloomHeroUrl,
       alt: "Everloom home page with bedroom hero image",
