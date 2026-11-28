@@ -9,12 +9,20 @@ const videoUrl = "/assets/aistudio/systems-you-can-trust-final_713ba024.mp4";
 export function TrustVideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
 
   const handleStart = () => {
     const video = videoRef.current;
     if (!video) return;
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+      setVideoUnavailable(true);
+      return;
+    }
     setHasStarted(true);
-    void video.play();
+    void video.play().catch(() => {
+      setHasStarted(false);
+      setVideoUnavailable(true);
+    });
   };
 
   return (
@@ -44,25 +52,29 @@ export function TrustVideoSection() {
         </Reveal>
 
         <Reveal delay={100} className="mt-14">
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-background/15 bg-foreground shadow-[var(--shadow-frame)]">
+          <div className="relative mx-auto aspect-video w-full max-w-5xl overflow-hidden rounded-2xl border border-background/15 bg-foreground shadow-[var(--shadow-frame)]">
             <video
               ref={videoRef}
+              src={videoUrl}
               poster={thumbnailUrl}
-              controls={hasStarted}
+              controls={hasStarted && !videoUnavailable}
               playsInline
               preload="metadata"
               onPlay={() => setHasStarted(true)}
+              onError={() => {
+                setHasStarted(false);
+                setVideoUnavailable(true);
+              }}
               className="h-full w-full object-cover"
-            >
-              <source src={videoUrl} type="video/mp4" />
-            </video>
+            />
 
-            {!hasStarted && (
+            {(!hasStarted || videoUnavailable) && (
               <button
                 type="button"
                 onClick={handleStart}
+                disabled={videoUnavailable}
                 aria-label="Play Systems You Can Trust motion video"
-                className="group absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tint-ink"
+                className="group absolute inset-0 cursor-pointer disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tint-ink"
               >
                 <img
                   src={thumbnailUrl}
@@ -72,7 +84,9 @@ export function TrustVideoSection() {
                 />
                 <span className="absolute bottom-5 left-5 inline-flex items-center gap-2.5 rounded-full bg-tint-ink px-5 py-2.5 text-sm font-medium text-foreground shadow-lg transition-transform duration-300 group-hover:scale-105 md:bottom-8 md:left-10 md:px-6 md:py-3">
                   <Play className="size-4 fill-current" />
-                  Watch overview (1:37)
+                  {videoUnavailable
+                    ? "Overview video unavailable in preview"
+                    : "Watch overview (1:37)"}
                 </span>
               </button>
             )}

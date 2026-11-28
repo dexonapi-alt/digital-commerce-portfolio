@@ -7,13 +7,6 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
       <a
-        href={`mailto:${owner.email}`}
-        className="inline-flex items-center gap-2.5 text-sm text-foreground transition-opacity hover:opacity-75"
-      >
-        <img src="/assets/social/gmail.svg" alt="" className="size-4 shrink-0" />
-        <span>{owner.email}</span>
-      </a>
-      <a
         href={owner.github}
         target="_blank"
         rel="noreferrer"
