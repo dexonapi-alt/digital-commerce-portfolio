@@ -50,7 +50,7 @@ export function ScrollShowcase() {
             params={{ slug: p.slug }}
             className="group/image relative block"
           >
-            <Screen shot={p.cover} />
+            <Screen shot={p.cover} priority />
             {p.repoUrl && <RepoHoverBubble />}
           </Link>
         ))}
@@ -101,7 +101,7 @@ export function ScrollShowcase() {
                   aria-label={`Open ${p.name}`}
                   className={`${c.theme} group/image relative block`}
                 >
-                  <Screen shot={p.cover} priority={i === 0} />
+                  <Screen shot={p.cover} priority />
                   {p.repoUrl && <RepoHoverBubble />}
                 </Link>
               ) : (
@@ -111,7 +111,7 @@ export function ScrollShowcase() {
                   aria-label={`Present ${p.name}`}
                   className={`${c.theme} block w-full cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none`}
                 >
-                  <Screen shot={p.cover} priority={i === 0} />
+                  <Screen shot={p.cover} priority />
                 </button>
               )}
             </div>

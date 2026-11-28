@@ -90,7 +90,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A curated collection of storefronts, websites, business platforms and AI software by Dexon Cabreros.",
       },
       { name: "author", content: "Dexon Cabreros" },
-      { property: "og:title", content: "Dexon — Digital products & connected systems" },
+      { name: "robots", content: "index, follow" },
+      { name: "theme-color", content: "#faf8f5" },
+      { property: "og:site_name", content: "Dexon Cabreros" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:title", content: "Dexon Cabreros — Digital products & connected systems" },
       {
         property: "og:description",
         content:

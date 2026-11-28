@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { collections, projectsIn, type Collection } from "@/lib/portfolio";
+import {
+  collections,
+  owner,
+  portraitImage,
+  projects,
+  projectsIn,
+  type Collection,
+} from "@/lib/portfolio";
+import { buildPageHead, toAbsoluteUrl } from "@/lib/seo";
 import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
 import { ScrollShowcase } from "@/components/site/ScrollShowcase";
@@ -10,26 +18,54 @@ import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
 import { TrustVideoSection } from "@/components/site/TrustVideoSection";
 import { ContactSection } from "@/components/site/ContactSection";
 
-const portraitUrl = "/assets/aistudio/dexon-portrait_03d9cc44.jpeg";
-
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Dexon — Digital products & connected systems" },
-      {
-        name: "description",
-        content:
-          "Storefronts, websites, business platforms and AI software — a curated collection of work by Dexon Cabreros.",
-      },
-      { property: "og:title", content: "Dexon — Digital products & connected systems" },
-      {
-        property: "og:description",
-        content: "Storefronts, websites, business platforms and AI software.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const showcaseCoverSrcs = collections
+      .map((c) => projectsIn(c.slug)[0]?.cover.src)
+      .filter((src): src is string => Boolean(src));
+
+    return buildPageHead({
+      title: "Dexon Cabreros — Full-Stack Engineer & Commerce Builder",
+      description:
+        "Portfolio of Dexon Cabreros: Shopify storefronts, WordPress & WooCommerce websites, role-scoped SaaS operations platforms, and AI finance software.",
+      path: "/",
+      ogType: "website",
+      image: portraitImage.src,
+      imageAlt: portraitImage.alt,
+      preloadImages: [portraitImage.src, ...showcaseCoverSrcs],
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: `${owner.name} — Portfolio`,
+          url: toAbsoluteUrl("/"),
+          description:
+            "Storefronts, websites, business platforms, and AI software built by Dexon Cabreros.",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: owner.name,
+          url: toAbsoluteUrl("/"),
+          email: `mailto:${owner.email}`,
+          image: toAbsoluteUrl(portraitImage.src),
+          jobTitle: "Full-Stack Software Engineer",
+          sameAs: [owner.github, owner.linkedin],
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Featured Projects",
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.name,
+            url: toAbsoluteUrl(`/work/${project.slug}`),
+          })),
+        },
+      ],
+    });
+  },
   component: Index,
 });
 
@@ -38,10 +74,14 @@ function Index() {
     <>
       <section className="pt-16 md:pt-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
+          <Reveal immediate className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
             <img
-              src={portraitUrl}
-              alt="Portrait of Dexon Cabreros"
+              src={portraitImage.src}
+              alt={portraitImage.alt}
+              width={portraitImage.width}
+              height={portraitImage.height}
+              loading="eager"
+              decoding="sync"
               fetchPriority="high"
               className="aspect-[4/5] w-full max-w-[320px] rounded-2xl object-cover"
             />
@@ -50,7 +90,7 @@ function Index() {
               <em className="text-muted-foreground">from first screen to connected system.</em>
             </p>
           </Reveal>
-          <Reveal delay={120} className="hidden md:block">
+          <Reveal immediate className="hidden md:block">
             <div className="mt-20 grid items-end gap-8 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0 max-w-4xl">
                 <h1 className="font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">

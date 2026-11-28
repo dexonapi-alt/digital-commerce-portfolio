@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
-import thumbnailUrl from "@/assets/images/systems_trust_thumbnail_1795872165261.jpg";
+import thumbnailUrl from "@/assets/images/systems-trust-thumbnail.webp";
 import { Reveal } from "./Reveal";
 
 const videoUrl = "/assets/aistudio/systems-you-can-trust-final_713ba024.mp4";
@@ -79,6 +79,10 @@ export function TrustVideoSection() {
                 <img
                   src={thumbnailUrl}
                   alt="Systems you can trust — sales, stock, and reporting connected in one flow"
+                  width={1376}
+                  height={768}
+                  loading="eager"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]"
                 />

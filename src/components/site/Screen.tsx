@@ -37,18 +37,22 @@ export function Screen({
           <img
             src={shot.src}
             alt={shot.alt}
-            loading="lazy"
-            decoding="async"
-            className="block w-full"
+            width={shot.width}
+            height={shot.height}
+            loading={priority ? "eager" : "lazy"}
+            decoding={priority ? "sync" : "async"}
+            className="block h-auto w-full"
           />
         </div>
       ) : (
         <img
           src={shot.src}
           alt={shot.alt}
-          loading={priority ? "eager" : "lazy"}
+          width={shot.width}
+          height={shot.height}
+          loading="eager"
           fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
+          decoding={priority ? "sync" : "async"}
           className="block h-auto w-full"
         />
       )}

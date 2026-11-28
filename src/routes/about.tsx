@@ -1,28 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { collections, owner } from "@/lib/portfolio";
+import { collections, owner, portraitImage } from "@/lib/portfolio";
+import { buildPageHead, toAbsoluteUrl } from "@/lib/seo";
 import { Reveal } from "@/components/site/Reveal";
 import { ContactForm, SocialLinks } from "@/components/site/ContactSection";
 import { BackNavigation } from "@/components/site/BackNavigation";
 
-const portraitUrl = "/assets/aistudio/dexon-portrait_03d9cc44.jpeg";
-
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About & contact — Dexon" },
-      {
-        name: "description",
-        content: "Dexon Cabreros builds storefronts, websites, business platforms and AI software.",
+  head: () =>
+    buildPageHead({
+      title: "About & Contact — Dexon Cabreros",
+      description:
+        "Learn more about Dexon Cabreros and get in touch regarding Shopify storefronts, WordPress builds, SaaS platforms, or AI-powered software.",
+      path: "/about",
+      ogType: "profile",
+      image: portraitImage.src,
+      imageAlt: portraitImage.alt,
+      preloadImages: [portraitImage.src],
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        mainEntity: {
+          "@type": "Person",
+          name: owner.name,
+          url: toAbsoluteUrl("/about"),
+          email: `mailto:${owner.email}`,
+          image: toAbsoluteUrl(portraitImage.src),
+          jobTitle: "Full-Stack Software Engineer",
+          sameAs: [owner.github, owner.linkedin],
+        },
       },
-      { property: "og:title", content: "About & contact — Dexon" },
-      {
-        property: "og:description",
-        content: "Storefronts, websites, business platforms and AI software.",
-      },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+    }),
   component: About,
 });
 
@@ -31,15 +38,19 @@ function About() {
     <section className="mx-auto max-w-7xl px-6 py-12 md:py-20">
       <BackNavigation />
       <div className="grid gap-16 md:grid-cols-[1fr_1.2fr]">
-        <Reveal>
+        <Reveal immediate>
           <img
-            src={portraitUrl}
-            alt="Portrait of Dexon Cabreros"
+            src={portraitImage.src}
+            alt={portraitImage.alt}
+            width={portraitImage.width}
+            height={portraitImage.height}
+            loading="eager"
+            decoding="sync"
             fetchPriority="high"
             className="aspect-[4/5] w-full rounded-2xl object-cover"
           />
         </Reveal>
-        <Reveal delay={120} className="md:pt-12">
+        <Reveal immediate className="md:pt-12">
           <p className="eyebrow">About</p>
           <h1 className="mt-6 font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-7xl">
             {owner.name}

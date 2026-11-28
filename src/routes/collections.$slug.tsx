@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { collections, getCollection, projectsIn } from "@/lib/portfolio";
+import { buildPageHead, toAbsoluteUrl } from "@/lib/seo";
 import { Reveal } from "@/components/site/Reveal";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { BackNavigation } from "@/components/site/BackNavigation";
@@ -12,19 +13,57 @@ export const Route = createFileRoute("/collections/$slug")({
   },
   head: ({ loaderData }) => {
     const c = loaderData?.collection;
-    const title = c ? `${c.name} — Dexon` : "Collection — Dexon";
+    const leadProject = c ? projectsIn(c.slug)[0] : undefined;
+    const items = c ? projectsIn(c.slug) : [];
+    const title = c ? `${c.name} — Dexon Cabreros` : "Collection — Dexon Cabreros";
     const description = c?.line ?? "A collection of work by Dexon Cabreros.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(c ? [] : [{ name: "robots", content: "noindex" }]),
-      ],
-    };
+    const path = c ? `/collections/${c.slug}` : "/collections";
+
+    return buildPageHead({
+      title,
+      description,
+      path,
+      ogType: "website",
+      ...(leadProject?.cover.src
+        ? {
+            image: leadProject.cover.src,
+            imageAlt: leadProject.cover.alt,
+            preloadImages: items.map((item) => item.cover.src),
+          }
+        : {}),
+      noindex: !c,
+      ...(c
+        ? {
+            jsonLd: [
+              {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                name: c.name,
+                description: c.line,
+                url: toAbsoluteUrl(path),
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: toAbsoluteUrl("/"),
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: c.name,
+                    item: toAbsoluteUrl(path),
+                  },
+                ],
+              },
+            ],
+          }
+        : {}),
+    });
   },
   component: CollectionPage,
   notFoundComponent: () => (
@@ -48,7 +87,7 @@ function CollectionPage() {
   return (
     <div className={c.theme}>
       <section className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:pt-20">
-        <Reveal>
+        <Reveal immediate>
           <BackNavigation />
           <p className="text-xs uppercase tracking-[0.14em] text-tint-ink">Collection {c.index}</p>
           <h1 className="mt-6 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">
@@ -60,8 +99,8 @@ function CollectionPage() {
       <section className="mx-auto max-w-7xl px-6 pb-28">
         <div className={`grid gap-16 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
           {items.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 80}>
-              <ProjectCard project={p} priority={i === 0} />
+            <Reveal key={p.slug} immediate={i < 2} delay={i * 80}>
+              <ProjectCard project={p} priority={i < 2} />
             </Reveal>
           ))}
         </div>

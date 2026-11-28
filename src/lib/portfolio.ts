@@ -1,16 +1,24 @@
-const formeHeroUrl = "/assets/aistudio/forme-headwear-screenshot_170bda55.png";
-const formeFullUrl = "/assets/aistudio/forme-headwear-full-website-view_11688973.png";
-const everloomHeroUrl = "/assets/aistudio/everloom-wordpress_e887bf76.png";
-const everloomFullUrl = "/assets/aistudio/everloom-wordpress-full-website-view_0574b2dc.png";
-const qualifyMyWorkUrl = "/assets/qualifyflow/my-work.png";
-const qualifyDriverProfileUrl = "/assets/qualifyflow/driver-profile.png";
-const qualifyScreeningInboxUrl = "/assets/qualifyflow/screening-inbox.png";
-const qualifyReviewQueueUrl = "/assets/qualifyflow/review-queue.png";
-const qualifyCasesUrl = "/assets/qualifyflow/cases.png";
-const qualifyClientRequestsUrl = "/assets/qualifyflow/client-requests.png";
-const qualifyCompanySettingsUrl = "/assets/qualifyflow/company-settings.png";
-const pocketDashUrl = "/assets/aistudio/pocketflow-ai-dashboard_740120ac.png";
-const pocketFullUrl = "/assets/aistudio/pocketflow-full-website-view_f4c72163.png";
+import dexonPortraitUrl from "@/assets/images/dexon-portrait.webp";
+import formeHeroUrl from "@/assets/images/forme-hero.webp";
+import formeFullUrl from "@/assets/images/forme-full.webp";
+import everloomHeroUrl from "@/assets/images/everloom-hero.webp";
+import everloomFullUrl from "@/assets/images/everloom-full.webp";
+import qualifyMyWorkUrl from "@/assets/images/qualifyflow/my-work.webp";
+import qualifyDriverProfileUrl from "@/assets/images/qualifyflow/driver-profile.webp";
+import qualifyScreeningInboxUrl from "@/assets/images/qualifyflow/screening-inbox.webp";
+import qualifyReviewQueueUrl from "@/assets/images/qualifyflow/review-queue.webp";
+import qualifyCasesUrl from "@/assets/images/qualifyflow/cases.webp";
+import qualifyClientRequestsUrl from "@/assets/images/qualifyflow/client-requests.webp";
+import qualifyCompanySettingsUrl from "@/assets/images/qualifyflow/company-settings.webp";
+import pocketDashUrl from "@/assets/images/pocketflow-dashboard.webp";
+import pocketFullUrl from "@/assets/images/pocketflow-full.webp";
+
+export const portraitImage = {
+  src: dexonPortraitUrl,
+  width: 900,
+  height: 1200,
+  alt: "Portrait of Dexon Cabreros",
+} as const;
 
 export type CollectionSlug = "commerce" | "wordpress" | "platforms" | "ai";
 
@@ -29,6 +37,8 @@ export interface Shot {
   alt: string;
   /** "wide" = landscape screen, "tall" = full-page scroll capture */
   kind: "wide" | "tall";
+  width?: number;
+  height?: number;
   title?: string;
   caption?: string;
 }
@@ -117,8 +127,22 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://forme-headwear.vercel.app/",
     repoUrl: "https://github.com/dexonapi-alt/forme-headwear",
-    cover: { src: formeHeroUrl, alt: "FORME Headwear storefront home page", kind: "wide" },
-    gallery: [{ src: formeFullUrl, alt: "Full FORME Headwear storefront page", kind: "tall" }],
+    cover: {
+      src: formeHeroUrl,
+      alt: "FORME Headwear storefront home page",
+      kind: "wide",
+      width: 1600,
+      height: 906,
+    },
+    gallery: [
+      {
+        src: formeFullUrl,
+        alt: "Full FORME Headwear storefront page",
+        kind: "tall",
+        width: 1440,
+        height: 2649,
+      },
+    ],
     notes: [
       "Collection lineup & category filtering",
       "Product detail pages with silhouette and variant views",
@@ -149,8 +173,18 @@ export const projects: Project[] = [
       src: everloomHeroUrl,
       alt: "Everloom home page with bedroom hero image",
       kind: "wide",
+      width: 1600,
+      height: 769,
     },
-    gallery: [{ src: everloomFullUrl, alt: "Full Everloom website page", kind: "tall" }],
+    gallery: [
+      {
+        src: everloomFullUrl,
+        alt: "Full Everloom website page",
+        kind: "tall",
+        width: 1440,
+        height: 2925,
+      },
+    ],
     notes: [
       "Multi-page CMS structure: Shop, Our Story, Journal, and Contact",
       "Category-led product browsing across Bedroom, Bath, and Kitchen",
@@ -180,6 +214,8 @@ export const projects: Project[] = [
       src: qualifyMyWorkUrl,
       alt: "QualifyFlow specialist 'My work' workspace showing driver files, next actions, and client work queue",
       kind: "wide",
+      width: 1599,
+      height: 899,
     },
     workflows: [
       {
@@ -212,6 +248,8 @@ export const projects: Project[] = [
         src: qualifyDriverProfileUrl,
         alt: "QualifyFlow driver profile and onboarding evidence workflow",
         kind: "wide",
+        width: 1599,
+        height: 899,
         title: "Driver profile & qualification file",
         caption:
           "Employer engagement details, versioned requirement assignment, and private evidence upload steps.",
@@ -220,6 +258,8 @@ export const projects: Project[] = [
         src: qualifyScreeningInboxUrl,
         alt: "QualifyFlow screening intake showing structured CSV metadata receipts",
         kind: "wide",
+        width: 1440,
+        height: 960,
         title: "Screening intake",
         caption:
           "Structured CSV metadata receipts validated against schema rules and linked to matched driver files.",
@@ -228,6 +268,8 @@ export const projects: Project[] = [
         src: qualifyReviewQueueUrl,
         alt: "QualifyFlow requirement review queue showing missing evidence and items needing review",
         kind: "wide",
+        width: 1440,
+        height: 960,
         title: "Requirement review queue",
         caption:
           "Highlights missing evidence, recorded expiry dates, and pending reviews across active engagements.",
@@ -236,6 +278,8 @@ export const projects: Project[] = [
         src: qualifyCasesUrl,
         alt: "QualifyFlow exception cases queue with source correction and evidence review states",
         kind: "wide",
+        width: 1440,
+        height: 960,
         title: "Exception cases",
         caption:
           "Tracks source correction and evidence review cases with explicit owners and guarded state transitions.",
@@ -244,6 +288,8 @@ export const projects: Project[] = [
         src: qualifyClientRequestsUrl,
         alt: "QualifyFlow client correspondence view with in-app request and response history",
         kind: "wide",
+        width: 1440,
+        height: 1087,
         title: "Client correspondence",
         caption:
           "Approved in-app client requests, recipient response flow, and preserved communication history.",
@@ -252,6 +298,8 @@ export const projects: Project[] = [
         src: qualifyCompanySettingsUrl,
         alt: "QualifyFlow company access overview showing organization settings, locations, and account readiness",
         kind: "wide",
+        width: 1440,
+        height: 980,
         title: "Company access & readiness",
         caption:
           "Organization configuration, active locations, role-scoped people & access, and audit history.",
@@ -288,6 +336,8 @@ export const projects: Project[] = [
       src: pocketDashUrl,
       alt: "PocketFlow financial planner dashboard showing available balance, cycle health, and weekly spend",
       kind: "wide",
+      width: 1462,
+      height: 861,
     },
     workflows: [
       {
@@ -320,6 +370,8 @@ export const projects: Project[] = [
         src: pocketFullUrl,
         alt: "PocketFlow walkthrough showing dashboard, transaction log, AI savings forecast, calendar projections, tasks, and AI finance chat",
         kind: "tall",
+        width: 1440,
+        height: 4231,
         title: "Product walkthrough — Dashboard, Calendar projections, Purchase goals & AI chat",
         caption:
           "Includes balance & cycle health, transaction history, 1–12 month savings projections, calendar balance timeline, goal tasks, and OpenRouter AI chat.",

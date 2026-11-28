@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getCollection, getProject, projects } from "@/lib/portfolio";
+import { getCollection, getProject, owner, projects } from "@/lib/portfolio";
+import { buildPageHead, toAbsoluteUrl } from "@/lib/seo";
 import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
 import { BackNavigation } from "@/components/site/BackNavigation";
@@ -12,19 +13,74 @@ export const Route = createFileRoute("/work/$slug")({
   },
   head: ({ loaderData }) => {
     const p = loaderData?.project;
-    const title = p ? `${p.name} — Dexon` : "Project — Dexon";
+    const c = p ? getCollection(p.collection) : undefined;
+    const title = p ? `${p.name} — Dexon Cabreros` : "Project — Dexon Cabreros";
     const description = p?.summary ?? "A project by Dexon Cabreros.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(p ? [] : [{ name: "robots", content: "noindex" }]),
-      ],
-    };
+    const path = p ? `/work/${p.slug}` : "/work";
+
+    return buildPageHead({
+      title,
+      description,
+      path,
+      ogType: "article",
+      ...(p
+        ? {
+            image: p.cover.src,
+            imageAlt: p.cover.alt,
+            preloadImages: [p.cover.src],
+          }
+        : {}),
+      noindex: !p,
+      ...(p
+        ? {
+            jsonLd: [
+              {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                name: p.name,
+                applicationCategory: p.platform,
+                description: p.summary,
+                url: toAbsoluteUrl(path),
+                image: toAbsoluteUrl(p.cover.src),
+                author: {
+                  "@type": "Person",
+                  name: owner.name,
+                  url: toAbsoluteUrl("/about"),
+                },
+                ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: toAbsoluteUrl("/"),
+                  },
+                  ...(c
+                    ? [
+                        {
+                          "@type": "ListItem",
+                          position: 2,
+                          name: c.name,
+                          item: toAbsoluteUrl(`/collections/${c.slug}`),
+                        },
+                      ]
+                    : []),
+                  {
+                    "@type": "ListItem",
+                    position: c ? 3 : 2,
+                    name: p.name,
+                    item: toAbsoluteUrl(path),
+                  },
+                ],
+              },
+            ],
+          }
+        : {}),
+    });
   },
   component: ProjectPage,
   notFoundComponent: () => (
@@ -48,7 +104,7 @@ function ProjectPage() {
   return (
     <article className={c.theme}>
       <header className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:pt-20">
-        <Reveal>
+        <Reveal immediate>
           <BackNavigation collectionSlug={c.slug} collectionName={c.name} />
           <Link
             to="/collections/$slug"
@@ -89,7 +145,7 @@ function ProjectPage() {
 
       <section className="bg-tint">
         <div className="mx-auto max-w-7xl px-4 py-12 md:px-10 md:py-20">
-          <Reveal>
+          <Reveal immediate>
             <Screen shot={p.cover} priority />
           </Reveal>
         </div>
