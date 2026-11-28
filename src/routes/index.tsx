@@ -25,15 +25,14 @@ function Index() {
     <>
       <section className="pt-16 md:pt-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal className="flex items-center gap-5">
-            <img src={portrait.url} alt="Portrait of Dexon Cabreros" fetchPriority="high" className="size-16 shrink-0 rounded-full object-cover md:size-20" />
-            <div className="min-w-0">
-              <p className="text-foreground">Hi, I'm Dexon.</p>
-              <p className="text-sm text-muted-foreground">I build storefronts, websites and software — from first screen to connected system.</p>
-            </div>
+          <Reveal className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
+            <img src={portrait.url} alt="Portrait of Dexon Cabreros" fetchPriority="high" className="aspect-[4/5] w-full max-w-[320px] rounded-2xl object-cover" />
+            <p className="font-display text-4xl leading-tight tracking-tight text-foreground md:text-5xl">
+              I'm Dexon. I build storefronts, websites and software — <em className="text-muted-foreground">from first screen to connected system.</em>
+            </p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-14 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:mt-20 md:text-8xl">
+            <h1 className="mt-20 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:mt-28 md:text-8xl">
               Digital products, <em className="text-muted-foreground">and the systems that connect them.</em>
             </h1>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
