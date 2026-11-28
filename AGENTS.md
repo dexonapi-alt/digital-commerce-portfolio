@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio
+- All projects and collections live in src/lib/portfolio.ts; pages render from it. Why: adding a project should need only a data entry.
+- Each collection has a theme class (theme-*) in src/styles.css setting --tint/--tint-ink. Why: per-collection identity on one design system.

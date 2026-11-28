@@ -1,0 +1,21 @@
+import { Link } from "@tanstack/react-router";
+import { getCollection, type Project } from "@/lib/portfolio";
+import { Screen } from "./Screen";
+
+export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
+  const col = getCollection(project.collection);
+  return (
+    <Link to="/work/$slug" params={{ slug: project.slug }} className={`group block ${col?.theme ?? ""}`}>
+      <div className="rounded-2xl bg-tint p-4 transition-transform duration-700 ease-out group-hover:-translate-y-1 md:p-8">
+        <Screen shot={project.cover} priority={priority ?? false} className="transition-transform duration-700 ease-out group-hover:scale-[1.01]" />
+      </div>
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div className="min-w-0">
+          <h3 className="text-lg font-medium text-foreground">{project.name}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{project.summary}</p>
+        </div>
+        <span className="mt-1 shrink-0 text-sm text-muted-foreground transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </Link>
+  );
+}
