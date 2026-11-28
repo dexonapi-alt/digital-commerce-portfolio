@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { collections, getCollection, projectsIn } from "@/lib/portfolio";
 import { Reveal } from "@/components/site/Reveal";
 import { ProjectCard } from "@/components/site/ProjectCard";
+import { BackNavigation } from "@/components/site/BackNavigation";
 
 export const Route = createFileRoute("/collections/$slug")({
   loader: ({ params }) => {
@@ -29,10 +30,14 @@ export const Route = createFileRoute("/collections/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-7xl px-6 py-40 text-center">
       <h1 className="font-display text-5xl">Collection not found</h1>
-      <Link to="/" className="mt-6 inline-flex text-sm underline">Back home</Link>
+      <Link to="/" className="mt-6 inline-flex text-sm underline">
+        Back home
+      </Link>
     </div>
   ),
-  errorComponent: () => <div className="mx-auto max-w-7xl px-6 py-40 text-center">This collection didn't load.</div>,
+  errorComponent: () => (
+    <div className="mx-auto max-w-7xl px-6 py-40 text-center">This collection didn't load.</div>
+  ),
 });
 
 function CollectionPage() {
@@ -42,10 +47,13 @@ function CollectionPage() {
   const next = collections[(idx + 1) % collections.length]!;
   return (
     <div className={c.theme}>
-      <section className="mx-auto max-w-7xl px-6 pb-16 pt-20 md:pt-32">
+      <section className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:pt-20">
         <Reveal>
+          <BackNavigation />
           <p className="text-xs uppercase tracking-[0.14em] text-tint-ink">Collection {c.index}</p>
-          <h1 className="mt-6 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">{c.name}</h1>
+          <h1 className="mt-6 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">
+            {c.name}
+          </h1>
           <p className="mt-6 max-w-md text-lg text-muted-foreground">{c.line}</p>
         </Reveal>
       </section>
@@ -57,15 +65,23 @@ function CollectionPage() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-16 text-sm text-muted-foreground">More projects are added to this collection as they ship.</p>
+        <p className="mt-16 text-sm text-muted-foreground">
+          More projects are added to this collection as they ship.
+        </p>
       </section>
       <section className="border-t border-border">
-        <Link to="/collections/$slug" params={{ slug: next.slug }} className={`${next.theme} group mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-16`}>
+        <Link
+          to="/collections/$slug"
+          params={{ slug: next.slug }}
+          className={`${next.theme} group mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-16`}
+        >
           <div className="min-w-0">
             <p className="eyebrow">Next collection</p>
             <p className="mt-3 font-display text-4xl text-foreground md:text-5xl">{next.name}</p>
           </div>
-          <span className="shrink-0 text-2xl text-tint-ink transition-transform group-hover:translate-x-2">→</span>
+          <span className="shrink-0 text-2xl text-tint-ink transition-transform group-hover:translate-x-2">
+            →
+          </span>
         </Link>
       </section>
     </div>

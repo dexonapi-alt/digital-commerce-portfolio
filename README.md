@@ -1,6 +1,6 @@
 # Digital Commerce Portfolio
 
-links: 
+links:
 
 forme-headwear (shopify deployed on vercel): https://forme-headwear.vercel.app/
 everloom (wordpress deployed on vercel): https://everloom-wordpress.vercel.app/

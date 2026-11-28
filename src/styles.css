@@ -66,7 +66,9 @@
   --color-tint-ink: var(--tint-ink);
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --shadow-frame: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent), 0 24px 60px -24px color-mix(in oklab, var(--foreground) 28%, transparent);
+  --shadow-frame:
+    0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 24px 60px -24px color-mix(in oklab, var(--foreground) 28%, transparent);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -116,10 +118,22 @@
 }
 
 /* Collection identities */
-.theme-commerce { --tint: oklch(0.93 0.025 55); --tint-ink: oklch(0.48 0.09 45); }
-.theme-wordpress { --tint: oklch(0.93 0.025 145); --tint-ink: oklch(0.42 0.06 150); }
-.theme-platforms { --tint: oklch(0.93 0.02 250); --tint-ink: oklch(0.42 0.09 255); }
-.theme-ai { --tint: oklch(0.27 0.012 60); --tint-ink: oklch(0.82 0.11 75); }
+.theme-commerce {
+  --tint: oklch(0.93 0.025 55);
+  --tint-ink: oklch(0.48 0.09 45);
+}
+.theme-wordpress {
+  --tint: oklch(0.93 0.025 145);
+  --tint-ink: oklch(0.42 0.06 150);
+}
+.theme-platforms {
+  --tint: oklch(0.93 0.02 250);
+  --tint-ink: oklch(0.42 0.09 255);
+}
+.theme-ai {
+  --tint: oklch(0.27 0.012 60);
+  --tint-ink: oklch(0.82 0.11 75);
+}
 
 .dark {
   color-scheme: dark;
@@ -169,25 +183,60 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  ::selection { background: color-mix(in oklab, var(--foreground) 15%, transparent); }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--foreground) 15%, transparent);
+  }
 }
 
-@utility font-display { font-family: var(--font-display); font-weight: 400; }
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
 @utility eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
-@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.reveal[data-shown="true"] { opacity: 1; transform: none; }
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

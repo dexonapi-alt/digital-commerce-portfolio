@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getCollection, getProject, projects } from "@/lib/portfolio";
 import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
+import { BackNavigation } from "@/components/site/BackNavigation";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -29,10 +30,14 @@ export const Route = createFileRoute("/work/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-7xl px-6 py-40 text-center">
       <h1 className="font-display text-5xl">Project not found</h1>
-      <Link to="/" className="mt-6 inline-flex text-sm underline">Back home</Link>
+      <Link to="/" className="mt-6 inline-flex text-sm underline">
+        Back home
+      </Link>
     </div>
   ),
-  errorComponent: () => <div className="mx-auto max-w-7xl px-6 py-40 text-center">This project didn't load.</div>,
+  errorComponent: () => (
+    <div className="mx-auto max-w-7xl px-6 py-40 text-center">This project didn't load.</div>
+  ),
 });
 
 function ProjectPage() {
@@ -42,21 +47,38 @@ function ProjectPage() {
   const next = projects[(i + 1) % projects.length]!;
   return (
     <article className={c.theme}>
-      <header className="mx-auto max-w-7xl px-6 pb-16 pt-16 md:pt-28">
+      <header className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:pt-20">
         <Reveal>
-          <Link to="/collections/$slug" params={{ slug: c.slug }} className="text-xs uppercase tracking-[0.14em] text-tint-ink hover:underline">
+          <BackNavigation collectionSlug={c.slug} collectionName={c.name} />
+          <Link
+            to="/collections/$slug"
+            params={{ slug: c.slug }}
+            className="text-xs uppercase tracking-[0.14em] text-tint-ink hover:underline"
+          >
             {c.index} — {c.name}
           </Link>
-          <h1 className="mt-6 font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">{p.name}</h1>
+          <h1 className="mt-6 font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">
+            {p.name}
+          </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{p.summary}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             {p.liveUrl && (
-              <a href={p.liveUrl} target="_blank" rel="noreferrer" className="rounded-full bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-85">
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-85"
+              >
                 Visit live site ↗
               </a>
             )}
             {p.repoUrl && (
-              <a href={p.repoUrl} target="_blank" rel="noreferrer" className="rounded-full border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-muted">
+              <a
+                href={p.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-muted"
+              >
                 View on GitHub ↗
               </a>
             )}
@@ -74,7 +96,9 @@ function ProjectPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <Reveal className="grid gap-16 md:grid-cols-[1fr_1.4fr]">
-          <p className="font-display text-4xl italic leading-tight text-foreground md:text-5xl">"{p.tagline}"</p>
+          <p className="font-display text-4xl italic leading-tight text-foreground md:text-5xl">
+            "{p.tagline}"
+          </p>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-8 text-sm">
             <div>
               <dt className="eyebrow">Collection</dt>
@@ -95,7 +119,9 @@ function ProjectPage() {
               <dd className="mt-3">
                 <ul className="space-y-2 text-foreground">
                   {p.notes.map((n) => (
-                    <li key={n} className="border-b border-border pb-2">{n}</li>
+                    <li key={n} className="border-b border-border pb-2">
+                      {n}
+                    </li>
                   ))}
                 </ul>
               </dd>
@@ -116,12 +142,18 @@ function ProjectPage() {
       )}
 
       <section className="border-t border-border">
-        <Link to="/work/$slug" params={{ slug: next.slug }} className="group mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-16">
+        <Link
+          to="/work/$slug"
+          params={{ slug: next.slug }}
+          className="group mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-16"
+        >
           <div className="min-w-0">
             <p className="eyebrow">Next project</p>
             <p className="mt-3 font-display text-4xl text-foreground md:text-5xl">{next.name}</p>
           </div>
-          <span className="shrink-0 text-2xl text-muted-foreground transition-transform group-hover:translate-x-2">→</span>
+          <span className="shrink-0 text-2xl text-muted-foreground transition-transform group-hover:translate-x-2">
+            →
+          </span>
         </Link>
       </section>
     </article>

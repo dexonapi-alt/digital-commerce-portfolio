@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Dexon — Digital products & connected systems" },
-      { name: "description", content: "A curated collection of storefronts, websites, business platforms and AI software by Dexon Cabreros." },
+      {
+        name: "description",
+        content:
+          "A curated collection of storefronts, websites, business platforms and AI software by Dexon Cabreros.",
+      },
       { name: "author", content: "Dexon Cabreros" },
       { property: "og:title", content: "Dexon — Digital products & connected systems" },
-      { property: "og:description", content: "A curated collection of storefronts, websites, business platforms and AI software." },
+      {
+        property: "og:description",
+        content:
+          "A curated collection of storefronts, websites, business platforms and AI software.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -131,7 +139,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
+      >
         Skip to content
       </a>
       <SiteHeader />

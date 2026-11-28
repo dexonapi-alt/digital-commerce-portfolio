@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Portfolio
+
 - All projects and collections live in src/lib/portfolio.ts; pages render from it. Why: adding a project should need only a data entry.
 - Each collection has a theme class (theme-*) in src/styles.css setting --tint/--tint-ink. Why: per-collection identity on one design system.
 - Home scroll story lives in src/components/site/ScrollShowcase.tsx: a sticky stage whose screen transforms are driven from scroll progress via direct style writes, with a static grid under reduced motion. Why: smooth scroll-linked motion without re-rendering React per frame.

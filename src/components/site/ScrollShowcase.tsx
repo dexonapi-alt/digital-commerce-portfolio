@@ -1,81 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { collections, projectsIn, type Project, type Collection } from "@/lib/portfolio";
 import { Screen } from "./Screen";
 
 type T = { x: number; y: number; r: number; s: number };
-// Cluster positions (percent of stage width/height), one per collection order.
+
+// Cluster offsets (percent of stage width/height from center), scaled to span the max-w-7xl stage cleanly.
 const CLUSTER: T[] = [
-  { x: -20, y: -6, r: -3, s: 0.62 },
-  { x: 20, y: -12, r: 3, s: 0.58 },
-  { x: -14, y: 16, r: 2, s: 0.55 },
-  { x: 18, y: 14, r: -2, s: 0.6 },
+  { x: -25, y: -9, r: -3, s: 0.74 },
+  { x: 25, y: -13, r: 3, s: 0.72 },
+  { x: -19, y: 17, r: 2, s: 0.68 },
+  { x: 22, y: 16, r: -2, s: 0.72 },
 ];
-const FOCUS: T = { x: 14, y: 0, r: 0, s: 1 };
-const EXIT: T = { x: 14, y: -70, r: -2, s: 0.9 };
-
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const ease = (t: number) => t * t * (3 - 2 * t);
-const mix = (a: T, b: T, t: number): T => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, r: a.r + (b.r - a.r) * t, s: a.s + (b.s - a.s) * t });
-
-// Timeline across the pinned scroll distance.
-const INTRO = 0.1;
-const SEG = (1 - INTRO) / 4;
+const FOCUS: T = { x: 20, y: 0, r: 0, s: 0.9 };
 
 export function ScrollShowcase() {
   const items = collections
     .map((c) => ({ c, p: projectsIn(c.slug)[0] }))
     .filter((x): x is { c: Collection; p: Project } => !!x.p);
-  const wrap = useRef<HTMLDivElement>(null);
-  const screens = useRef<(HTMLDivElement | null)[]>([]);
-  const [active, setActive] = useState(-1);
+
+  const [active, setActive] = useState<number | null>(null);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
-    if (mq.matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = wrap.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      const p = clamp(-rect.top / total);
-      const fadePending = clamp((p - INTRO * 0.5) / (INTRO * 0.5));
-      let act = -1;
-      items.forEach((_, i) => {
-        const node = screens.current[i];
-        if (!node) return;
-        const start = INTRO + i * SEG;
-        const enter = ease(clamp((p - start + SEG * 0.35) / (SEG * 0.35)));
-        const exit = i === items.length - 1 ? 0 : ease(clamp((p - (start + SEG * 0.75)) / (SEG * 0.35)));
-        const t = exit > 0 ? mix(FOCUS, EXIT, exit) : mix(CLUSTER[i]!, FOCUS, enter);
-        const opacity = exit > 0 ? 1 - exit : Math.max(1 - fadePending, enter);
-        if (enter > 0.5 && exit < 0.5) act = i;
-        node.style.transform = `translate(-50%, -50%) translate(${t.x}vw, ${t.y}vh) rotate(${t.r}deg) scale(${t.s})`;
-        node.style.opacity = String(opacity);
-        node.style.zIndex = String(enter > 0 ? 10 + i : i);
-      });
-      setActive(act);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (active === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(null);
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [items.length]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active]);
 
   if (reduced) {
     return (
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
         {items.map(({ p }) => (
           <Link key={p.slug} to="/work/$slug" params={{ slug: p.slug }}>
             <Screen shot={p.cover} />
@@ -86,47 +52,111 @@ export function ScrollShowcase() {
   }
 
   return (
-    <div ref={wrap} className="relative" style={{ height: `${items.length * 90 + 80}vh` }}>
-      <div className="sticky top-0 h-screen overflow-hidden">
-        {items.map(({ c, p }, i) => (
-          <div
-            key={p.slug}
-            ref={(n) => {
-              screens.current[i] = n;
-            }}
-            className="absolute left-1/2 top-1/2 w-[86vw] will-change-transform md:w-[56vw]"
-            style={{ transform: `translate(-50%, -50%) scale(${CLUSTER[i]!.s})` }}
-          >
-            <Link to="/work/$slug" params={{ slug: p.slug }} aria-label={`Open ${p.name}`} tabIndex={active === i ? 0 : -1} className={`${c.theme} block`}>
-              <Screen shot={p.cover} priority={i === 0} />
-            </Link>
-          </div>
-        ))}
+    <div className="mx-auto max-w-7xl px-6">
+      <div
+        className="relative h-[560px] sm:h-[640px] md:h-[740px] lg:h-[820px]"
+        onClick={(e) => {
+          if (e.target === e.currentTarget && active !== null) {
+            setActive(null);
+          }
+        }}
+      >
+        {items.map(({ c, p }, i) => {
+          const isFocused = active === i;
+          const hasSelection = active !== null;
+          const t = isFocused ? FOCUS : CLUSTER[i]!;
+          const opacity = !hasSelection ? 1 : isFocused ? 1 : 0;
 
-        <div className="pointer-events-none absolute inset-0 mx-auto max-w-7xl">
+          return (
+            <div
+              key={p.slug}
+              className={`absolute w-[86%] transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] will-change-transform md:w-[66%] ${
+                isFocused
+                  ? "max-md:!left-1/2 max-md:!top-[40%] max-md:!w-[94%] max-md:![--s:1]"
+                  : ""
+              }`}
+              style={
+                {
+                  left: `${50 + t.x}%`,
+                  top: `${50 + t.y}%`,
+                  "--s": t.s,
+                  transform: `translate(-50%, -50%) rotate(${t.r}deg) scale(var(--s))`,
+                  opacity,
+                  zIndex: isFocused ? 20 : i,
+                  pointerEvents: !hasSelection || isFocused ? "auto" : "none",
+                } as React.CSSProperties
+              }
+            >
+              {isFocused ? (
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: p.slug }}
+                  aria-label={`Open ${p.name}`}
+                  className={`${c.theme} block`}
+                >
+                  <Screen shot={p.cover} priority={i === 0} />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`Present ${p.name}`}
+                  className={`${c.theme} block w-full cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none`}
+                >
+                  <Screen shot={p.cover} priority={i === 0} />
+                </button>
+              )}
+            </div>
+          );
+        })}
+
+        <div className="pointer-events-none absolute inset-0">
           {items.map(({ c, p }, i) => (
             <div
               key={c.slug}
               aria-hidden={active !== i}
-              className={`${c.theme} absolute bottom-8 left-6 right-6 rounded-2xl bg-background/90 p-5 backdrop-blur-md transition-opacity duration-500 md:bottom-auto md:right-auto md:top-1/2 md:w-[24vw] md:-translate-y-1/2 md:bg-transparent md:p-0 md:backdrop-blur-none ${
+              className={`${c.theme} absolute bottom-8 left-0 right-0 rounded-2xl bg-background/90 p-5 backdrop-blur-md transition-opacity duration-500 md:bottom-auto md:right-auto md:top-1/2 md:w-[28%] md:max-w-[330px] md:-translate-y-1/2 md:bg-transparent md:p-0 md:backdrop-blur-none ${
                 active === i ? "pointer-events-auto opacity-100" : "opacity-0"
               }`}
             >
               <p className="text-xs uppercase tracking-[0.14em] text-tint-ink">
                 {c.index} — {c.short}
               </p>
-              <p className="mt-3 font-display text-3xl leading-tight text-foreground md:text-5xl">{p.name}</p>
+              <p className="mt-3 font-display text-3xl leading-tight text-foreground md:text-5xl">
+                {p.name}
+              </p>
               <p className="mt-3 hidden text-sm text-muted-foreground md:block">{p.summary}</p>
-              <Link to="/collections/$slug" params={{ slug: c.slug }} className="mt-4 inline-flex text-sm text-foreground underline underline-offset-4">
-                {c.name} →
-              </Link>
+              <div className="mt-4 flex items-center gap-5">
+                <Link
+                  to="/collections/$slug"
+                  params={{ slug: c.slug }}
+                  className="inline-flex text-sm text-foreground underline underline-offset-4"
+                >
+                  {c.name} →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setActive(null)}
+                  className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Back
+                </button>
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="absolute bottom-6 right-6 hidden gap-2 md:flex" aria-hidden>
-          {items.map((_, i) => (
-            <span key={i} className={`h-1 rounded-full transition-all duration-500 ${active === i ? "w-8 bg-foreground" : "w-3 bg-foreground/20"}`} />
+        <div className="absolute bottom-6 right-0 hidden gap-2 md:flex">
+          {items.map(({ p }, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              aria-label={`Present ${p.name}`}
+              onClick={() => setActive(active === i ? null : i)}
+              className={`h-1 cursor-pointer rounded-full transition-all duration-500 ${
+                active === i ? "w-8 bg-foreground" : "w-3 bg-foreground/20 hover:bg-foreground/40"
+              }`}
+            />
           ))}
         </div>
       </div>

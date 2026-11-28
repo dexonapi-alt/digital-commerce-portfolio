@@ -21,11 +21,17 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/about" className="rounded-full bg-foreground px-4 py-1.5 text-sm text-background transition-opacity hover:opacity-85">
+        <Link
+          to="/about"
+          className="rounded-full bg-foreground px-4 py-1.5 text-sm text-background transition-opacity hover:opacity-85"
+        >
           Contact
         </Link>
       </div>
-      <nav aria-label="Collections" className="no-scrollbar flex gap-1 overflow-x-auto px-4 pb-3 md:hidden">
+      <nav
+        aria-label="Collections"
+        className="no-scrollbar flex gap-1 overflow-x-auto px-4 pb-3 md:hidden"
+      >
         {collections.map((c) => (
           <Link
             key={c.slug}
