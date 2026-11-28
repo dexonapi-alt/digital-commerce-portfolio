@@ -115,6 +115,25 @@ function ProjectPage() {
                 <dd className="mt-2 text-foreground">{p.hosting}</dd>
               </div>
             )}
+            {p.status && (
+              <div>
+                <dt className="eyebrow">Status</dt>
+                <dd className="mt-2 text-tint-ink">{p.status}</dd>
+              </div>
+            )}
+            <div className="col-span-2">
+              <dt className="eyebrow">Stack</dt>
+              <dd className="mt-3">
+                <ul className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                  {p.stack.map((tool) => (
+                    <li key={tool.name} className="inline-flex items-center gap-2 text-foreground">
+                      <img src={tool.icon} alt="" loading="lazy" className="size-4 shrink-0" />
+                      <span>{tool.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
             <div className="col-span-2">
               <dt className="eyebrow">Inside</dt>
               <dd className="mt-3">
@@ -131,14 +150,57 @@ function ProjectPage() {
         </Reveal>
       </section>
 
+      {p.workflows && p.workflows.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 pb-24">
+          <Reveal>
+            <p className="eyebrow">System workflow</p>
+            <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {p.workflows.map((w) => (
+                <div key={w.step} className="bg-background p-6">
+                  <span className="text-xs text-tint-ink">{w.step}</span>
+                  <p className="mt-6 text-base font-medium text-foreground">{w.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.detail}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {p.gallery.length > 0 && (
-        <section className="mx-auto max-w-5xl px-6 pb-28">
-          {p.gallery.map((g) => (
-            <Reveal key={g.src}>
-              <p className="eyebrow mb-6 text-center">The full page — scroll inside</p>
-              <Screen shot={g} tallHeight="h-[70vh]" />
+        <section
+          className={`mx-auto px-6 pb-28 ${p.gallery.some((g) => g.kind === "wide") ? "max-w-7xl" : "max-w-5xl"}`}
+        >
+          {p.gallery.every((g) => g.kind === "tall") ? (
+            p.gallery.map((g) => (
+              <Reveal key={g.src}>
+                <p className="eyebrow mb-3 text-center">
+                  {g.title ?? "The full page — scroll inside"}
+                </p>
+                {g.caption && (
+                  <p className="mx-auto mb-6 max-w-2xl text-center text-sm text-muted-foreground">
+                    {g.caption}
+                  </p>
+                )}
+                <Screen shot={g} tallHeight="h-[70vh]" />
+              </Reveal>
+            ))
+          ) : (
+            <Reveal>
+              <p className="eyebrow mb-8">Implemented screens</p>
+              <div className="grid gap-12 md:grid-cols-2">
+                {p.gallery.map((g) => (
+                  <div key={g.src}>
+                    <Screen shot={g} />
+                    {g.title && (
+                      <h2 className="mt-4 text-base font-medium text-foreground">{g.title}</h2>
+                    )}
+                    {g.caption && <p className="mt-1 text-sm text-muted-foreground">{g.caption}</p>}
+                  </div>
+                ))}
+              </div>
             </Reveal>
-          ))}
+          )}
         </section>
       )}
 

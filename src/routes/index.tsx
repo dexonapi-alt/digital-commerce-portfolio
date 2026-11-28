@@ -58,7 +58,8 @@ function Index() {
                   <em className="text-muted-foreground">and the systems that connect them.</em>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                  Storefronts, websites and software — designed with care, built to be used.
+                  Storefronts, operational platforms, and AI-assisted software — built from UI to
+                  database and API integration.
                 </p>
               </div>
               <a
@@ -168,6 +169,22 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
             <div>
               <h3 className="font-display text-4xl text-background">{first.name}</h3>
               <p className="mt-4 text-background/65">{first.summary}</p>
+              <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label="Technologies used">
+                {first.stack.map((tool) => (
+                  <li
+                    key={tool.name}
+                    className="inline-flex size-7 items-center justify-center rounded-md bg-background/90 p-1"
+                    title={tool.name}
+                  >
+                    <img
+                      src={tool.icon}
+                      alt={tool.name}
+                      loading="lazy"
+                      className="size-4 shrink-0"
+                    />
+                  </li>
+                ))}
+              </ul>
               <Link
                 to="/work/$slug"
                 params={{ slug: first.slug }}
@@ -193,6 +210,19 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
             <p className="font-display text-3xl italic text-tint-ink">"{first.tagline}"</p>
             <h3 className="mt-8 text-lg font-medium text-foreground">{first.name}</h3>
             <p className="mt-2 text-muted-foreground">{first.summary}</p>
+            <ul className="mt-4 flex flex-wrap items-center gap-2.5" aria-label="Technologies used">
+              {first.stack.map((tool) => (
+                <li key={tool.name}>
+                  <img
+                    src={tool.icon}
+                    alt={tool.name}
+                    title={tool.name}
+                    loading="lazy"
+                    className="size-4.5 shrink-0 opacity-85 transition-opacity hover:opacity-100"
+                  />
+                </li>
+              ))}
+            </ul>
             <Link
               to="/work/$slug"
               params={{ slug: first.slug }}
@@ -226,7 +256,15 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
           <CollectionHeader c={c} />
         </Reveal>
         <Reveal delay={100} className="mt-16">
-          <ProjectCard project={first} />
+          {items.length > 1 ? (
+            <div className="grid gap-12 lg:grid-cols-2">
+              {items.map((item) => (
+                <ProjectCard key={item.slug} project={item} />
+              ))}
+            </div>
+          ) : (
+            <ProjectCard project={first} />
+          )}
         </Reveal>
       </div>
     </section>

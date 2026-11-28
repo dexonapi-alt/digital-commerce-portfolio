@@ -21,8 +21,24 @@ export function ProjectCard({ project, priority }: { project: Project; priority?
       </div>
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
         <div className="min-w-0">
-          <h3 className="text-lg font-medium text-foreground">{project.name}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{project.summary}</p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-lg font-medium text-foreground">{project.name}</h3>
+            <ul className="flex flex-wrap items-center gap-2.5" aria-label="Technologies used">
+              {project.stack.map((tool) => (
+                <li key={tool.name}>
+                  <img
+                    src={tool.icon}
+                    alt={tool.name}
+                    title={tool.name}
+                    loading="lazy"
+                    className="size-4.5 shrink-0 opacity-85 transition-opacity hover:opacity-100"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-1.5 text-sm text-muted-foreground">{project.summary}</p>
+          {project.status && <p className="mt-1.5 text-xs text-tint-ink">{project.status}</p>}
         </div>
         <span className="mt-1 shrink-0 text-sm text-muted-foreground transition-transform group-hover:translate-x-1">
           →
