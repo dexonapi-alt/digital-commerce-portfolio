@@ -36,21 +36,24 @@ const EXPERIENCE_DATA: ExperienceGroup[] = [
     roles: [
       {
         id: "present-builder",
-        title: "Product, Software & Web Developer",
+        title: "Product, Software & Web Designer / Developer",
         employmentType: "Independent · Present",
         period: "Jul 2026 – Present",
         summary:
-          "Building role-scoped operations platforms, salary-cycle financial software, and Shopify / WordPress storefronts — owning frontend UI, backend APIs, data models, and operational safeguards.",
-        highlightsTitle: "Current systems & architecture",
+          "Prototype storefronts in Figma, design and build distinct brand experiences, and engineer role-scoped operations software (QualifyFlow) and salary-cycle AI finance software (PocketFlow) — owning the full build from UI to backend APIs, data models, and Vercel deployment.",
+        highlightsTitle: "Current storefronts, web craft & systems",
         highlights: [
-          "QualifyFlow (active implementation, synthetic data): FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, and React/Vite driver qualification platform featuring company-scoped RBAC, MFA, encrypted private evidence with a separate scan worker, 5-column CSV intake with formula-injection validation, and durable case-routing jobs.",
-          "PocketFlow: Next.js 15, NestJS, Prisma, and PostgreSQL salary-cycle planner computing minimum paychecks and earliest safe purchase dates across recurring bills, paired with deterministic 1–12 month savings baselines and OpenRouter AI chat/insights with offline fallback.",
-          "E-commerce & CMS: Shipping Shopify and WordPress / WooCommerce storefront architectures with collection filtering, product detail flows, cart drawers, and editorial templates structured for downstream API integration.",
+          "VANTA (Shopify, apparel): editorial monochrome layout with serif display type and high-impact neutral photography; New Arrivals and Worn on Repeat product grids with color swatches and best-seller tags; collection filtering, a slide-out bag with live pricing and size selection, and a multi-step demo checkout. Fully mobile-optimized.",
+          "FORME Headwear (Shopify): editorial full-bleed hero, muted neutral palette, and a clean four-product lineup that keeps attention on the hats; variant views, slide-out bag, and header search.",
+          "Everloom (WordPress / WooCommerce): soft sage-and-cream palette, serif typography, and category-led browsing across Bedroom, Bath, and Kitchen, paired with editorial journal pages so the brand story sits next to the products.",
+          "Portfolio: designed and built as a showcase of the same craft, with serif display type and italic accents, warm off-white palette, a tinted backdrop per project, browser-frame mockups, scroll-through previews, and a responsive mobile layout.",
+          "QualifyFlow (role-scoped operations platform): FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, and React/Vite driver qualification platform featuring company-scoped RBAC, MFA, encrypted private evidence with a separate scan worker, 5-column CSV intake with formula-injection validation, and durable case-routing jobs.",
+          "PocketFlow (salary-cycle planner): Next.js 15, NestJS, Prisma, and PostgreSQL planner computing minimum paychecks and earliest safe purchase dates across recurring bills, paired with deterministic 1–12 month savings baselines and OpenRouter AI chat/insights with offline fallback.",
         ],
       },
     ],
     skills:
-      "FastAPI · SQLAlchemy · Next.js 15 · NestJS · PostgreSQL · Prisma · Redis · React · TypeScript · Shopify · WordPress",
+      "Figma · FastAPI · SQLAlchemy · Next.js 15 · NestJS · PostgreSQL · Prisma · Redis · React · TypeScript · Shopify · WordPress",
   },
   {
     id: "doctor-studios",

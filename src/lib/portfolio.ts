@@ -1,6 +1,8 @@
 import dexonPortraitUrl from "@/assets/images/dexon-portrait.webp";
 import formeHeroUrl from "@/assets/images/forme-hero.webp";
 import formeFullUrl from "@/assets/images/forme-full.webp";
+import vantaHeroUrl from "@/assets/images/vanta-hero.webp";
+import vantaFullUrl from "@/assets/images/vanta-full.webp";
 import everloomHeroUrl from "@/assets/images/everloom-hero.webp";
 import everloomFullUrl from "@/assets/images/everloom-full.webp";
 import qualifyMyWorkUrl from "@/assets/images/qualifyflow/my-work.webp";
@@ -147,6 +149,48 @@ export const projects: Project[] = [
       "Collection lineup & category filtering",
       "Product detail pages with silhouette and variant views",
       "Slide-out shopping bag drawer and header search",
+      "Deployed on Vercel",
+    ],
+  },
+  {
+    slug: "vanta",
+    name: "VANTA",
+    collection: "commerce",
+    collections: ["commerce"],
+    tagline: "Made for the everyday.",
+    summary:
+      "Shopify everyday apparel storefront — editorial monochrome layout, collection filtering, slide-out bag, and multi-step demo checkout.",
+    platform: "Shopify storefront architecture",
+    hosting: "Vercel",
+    stack: [
+      { name: "Shopify", icon: "/assets/tech/shopify.svg" },
+      { name: "React", icon: "/assets/tech/react.svg" },
+      { name: "TypeScript", icon: "/assets/tech/typescript.svg" },
+      { name: "Tailwind CSS", icon: "/assets/tech/tailwindcss.svg" },
+    ],
+    liveUrl: "https://vanta-storefront-three.vercel.app/",
+    repoUrl: "https://github.com/dexonapi-alt/vanta-storefront",
+    cover: {
+      src: vantaHeroUrl,
+      alt: "VANTA everyday apparel storefront hero showing monochrome editorial photography",
+      kind: "wide",
+      width: 1600,
+      height: 906,
+    },
+    gallery: [
+      {
+        src: vantaFullUrl,
+        alt: "Full VANTA apparel storefront page",
+        kind: "tall",
+        width: 1440,
+        height: 4062,
+      },
+    ],
+    notes: [
+      "Monochrome catalog across essentials, outerwear, bottoms, and accessories with specs and sizing",
+      "New Arrivals and Worn on Repeat product grids with color swatches and best-seller tags",
+      "Slide-out shopping bag drawer with live pricing, size selection, and persisted state",
+      "Multi-step demo checkout with order review and shipping estimate",
       "Deployed on Vercel",
     ],
   },
