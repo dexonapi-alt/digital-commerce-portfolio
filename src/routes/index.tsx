@@ -16,6 +16,7 @@ import { ScrollShowcase } from "@/components/site/ScrollShowcase";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RepoHoverBubble } from "@/components/site/RepoHoverBubble";
 import { ExperienceSection } from "@/components/site/ExperienceSection";
+import { SelectedWorksSection } from "@/components/site/SelectedWorksSection";
 import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
 import { TrustVideoSection } from "@/components/site/TrustVideoSection";
 import { ContactSection } from "@/components/site/ContactSection";
@@ -145,6 +146,8 @@ function Index() {
       ))}
 
       <ExperienceSection />
+
+      <SelectedWorksSection />
 
       <CapabilitiesSection />
 

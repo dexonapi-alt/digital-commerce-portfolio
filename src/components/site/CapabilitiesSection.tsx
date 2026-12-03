@@ -6,7 +6,7 @@ export function CapabilitiesSection() {
     <section id="capabilities" className="scroll-mt-20 border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-28 md:py-40">
         <Reveal>
-          <p className="eyebrow">06 — Underneath the work</p>
+          <p className="eyebrow">07 — Underneath the work</p>
           <h2 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] tracking-tight text-foreground md:text-7xl">
             These tools make it possible,{" "}
             <em className="text-muted-foreground">

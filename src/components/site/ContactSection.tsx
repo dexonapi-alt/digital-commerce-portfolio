@@ -216,7 +216,7 @@ export function ContactSection() {
     <section id="contact" className="scroll-mt-20 border-t border-border bg-background">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 py-28 md:py-36 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <Reveal>
-          <p className="eyebrow">08 — Contact</p>
+          <p className="eyebrow">09 — Contact</p>
           <h2 className="mt-4 font-display text-5xl leading-[0.98] tracking-tight text-foreground md:text-7xl">
             Send a note, <em className="text-muted-foreground">straight to my inbox.</em>
           </h2>

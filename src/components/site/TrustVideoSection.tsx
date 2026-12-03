@@ -32,7 +32,7 @@ export function TrustVideoSection() {
           <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
             <div className="min-w-0">
               <p className="text-xs tracking-[0.14em] uppercase text-tint-ink">
-                07 — Systems you can trust
+                08 — Systems you can trust
               </p>
               <h2 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] tracking-tight text-background md:text-7xl">
                 Numbers that match, <em className="text-background/60">without the guesswork.</em>
