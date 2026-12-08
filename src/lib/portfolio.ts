@@ -23,6 +23,8 @@ export interface Shot {
   alt: string;
   /** "wide" = landscape screen, "tall" = full-page scroll capture */
   kind: "wide" | "tall";
+  width: number;
+  height: number;
 }
 
 export interface Project {
@@ -87,8 +89,22 @@ export const projects: Project[] = [
     hosting: "Vercel",
     liveUrl: "https://forme-headwear.vercel.app/",
     repoUrl: "https://github.com/dexonapi-alt/forme-headwear",
-    cover: { src: formeHeroUrl, alt: "FORME Headwear storefront home page", kind: "wide" },
-    gallery: [{ src: formeFullUrl, alt: "Full FORME Headwear storefront page", kind: "tall" }],
+    cover: {
+      src: formeHeroUrl,
+      alt: "FORME Headwear storefront home page",
+      kind: "wide",
+      width: 1905,
+      height: 1079,
+    },
+    gallery: [
+      {
+        src: formeFullUrl,
+        alt: "Full FORME Headwear storefront page",
+        kind: "tall",
+        width: 1912,
+        height: 3517,
+      },
+    ],
     notes: [
       "Shopify storefront",
       "Deployed on Vercel",
@@ -111,8 +127,18 @@ export const projects: Project[] = [
       src: everloomHeroUrl,
       alt: "Everloom home page with bedroom hero image",
       kind: "wide",
+      width: 1905,
+      height: 916,
     },
-    gallery: [{ src: everloomFullUrl, alt: "Full Everloom website page", kind: "tall" }],
+    gallery: [
+      {
+        src: everloomFullUrl,
+        alt: "Full Everloom website page",
+        kind: "tall",
+        width: 1912,
+        height: 3884,
+      },
+    ],
     notes: ["WordPress", "Deployed on Vercel", "Shop, Our Story, Journal and Contact pages"],
   },
   {
@@ -124,7 +150,13 @@ export const projects: Project[] = [
       "An operations platform for managing driver files — screening, review queues, cases and client requests in one calm workspace.",
     platform: "Web application",
     repoUrl: "https://github.com/dexonapi-alt/qualifyflow",
-    cover: { src: qualifyDashUrl, alt: "QualifyFlow 'My work' dashboard", kind: "wide" },
+    cover: {
+      src: qualifyDashUrl,
+      alt: "QualifyFlow 'My work' dashboard",
+      kind: "wide",
+      width: 1599,
+      height: 899,
+    },
     gallery: [],
     notes: [
       "Driver workspace",
@@ -142,8 +174,22 @@ export const projects: Project[] = [
       "An AI-powered financial planner — balance, spending and pay cycles at a glance, with an AI chat to talk through your money.",
     platform: "Web application",
     repoUrl: "https://github.com/dexonapi-alt/pocketflow",
-    cover: { src: pocketDashUrl, alt: "PocketFlow financial planner dashboard", kind: "wide" },
-    gallery: [{ src: pocketFullUrl, alt: "Full PocketFlow dashboard page", kind: "tall" }],
+    cover: {
+      src: pocketDashUrl,
+      alt: "PocketFlow financial planner dashboard",
+      kind: "wide",
+      width: 1462,
+      height: 861,
+    },
+    gallery: [
+      {
+        src: pocketFullUrl,
+        alt: "Full PocketFlow dashboard page",
+        kind: "tall",
+        width: 1912,
+        height: 5618,
+      },
+    ],
     notes: [
       "AI chat",
       "Transactions, calendar and tasks",
@@ -152,6 +198,13 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const portraitImage = {
+  src: "/assets/aistudio/dexon-portrait_03d9cc44.jpeg",
+  alt: "Portrait of Dexon Cabreros",
+  width: 3024,
+  height: 4032,
+};
 
 export const owner = {
   name: "Dexon Cabreros",
