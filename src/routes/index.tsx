@@ -1,74 +1,34 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  collections,
-  owner,
-  portraitImage,
-  projects,
-  projectsIn,
-  type Collection,
-  type Project,
-} from "@/lib/portfolio";
-import { buildPageHead, toAbsoluteUrl } from "@/lib/seo";
+import { collections, projectsIn, type Collection } from "@/lib/portfolio";
 import { Reveal } from "@/components/site/Reveal";
 import { Screen } from "@/components/site/Screen";
 import { ScrollShowcase } from "@/components/site/ScrollShowcase";
-import { ProjectCard } from "@/components/site/ProjectCard";
-import { RepoHoverBubble } from "@/components/site/RepoHoverBubble";
+import { ProjectCard, ProjectHoverBubble } from "@/components/site/ProjectCard";
 import { ExperienceSection } from "@/components/site/ExperienceSection";
-import { SelectedWorksSection } from "@/components/site/SelectedWorksSection";
 import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
 import { TrustVideoSection } from "@/components/site/TrustVideoSection";
 import { ContactSection } from "@/components/site/ContactSection";
 
-export const Route = createFileRoute("/")({
-  head: () => {
-    const showcaseCoverSrcs = collections
-      .map((c) => projectsIn(c.slug)[0]?.cover.src)
-      .filter((src): src is string => Boolean(src));
+const portraitUrl = "/assets/aistudio/dexon-portrait_03d9cc44.jpeg";
 
-    return buildPageHead({
-      title: "Dexon Cabreros — Full-Stack Engineer & Commerce Builder",
-      description:
-        "Portfolio of Dexon Cabreros: Shopify storefronts, WordPress & WooCommerce websites, role-scoped SaaS operations platforms, and AI finance software.",
-      path: "/",
-      ogType: "website",
-      image: portraitImage.src,
-      imageAlt: portraitImage.alt,
-      preloadImages: [portraitImage.src, ...showcaseCoverSrcs],
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: `${owner.name} — Portfolio`,
-          url: toAbsoluteUrl("/"),
-          description:
-            "Storefronts, websites, business platforms, and AI software built by Dexon Cabreros.",
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: owner.name,
-          url: toAbsoluteUrl("/"),
-          email: `mailto:${owner.email}`,
-          image: toAbsoluteUrl(portraitImage.src),
-          jobTitle: "Full-Stack Software Engineer",
-          sameAs: [owner.github, owner.linkedin],
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Featured Projects",
-          itemListElement: projects.map((project, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: project.name,
-            url: toAbsoluteUrl(`/work/${project.slug}`),
-          })),
-        },
-      ],
-    });
-  },
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Dexon — Digital products & connected systems" },
+      {
+        name: "description",
+        content:
+          "Storefronts, websites, business platforms and AI software — a curated collection of work by Dexon Cabreros.",
+      },
+      { property: "og:title", content: "Dexon — Digital products & connected systems" },
+      {
+        property: "og:description",
+        content: "Storefronts, websites, business platforms and AI software.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
@@ -77,14 +37,10 @@ function Index() {
     <>
       <section className="pt-16 md:pt-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal immediate className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
+          <Reveal className="grid items-center gap-12 md:grid-cols-[320px_1fr] md:gap-20">
             <img
-              src={portraitImage.src}
-              alt={portraitImage.alt}
-              width={portraitImage.width}
-              height={portraitImage.height}
-              loading="eager"
-              decoding="sync"
+              src={portraitUrl}
+              alt="Portrait of Dexon Cabreros"
               fetchPriority="high"
               className="aspect-[4/5] w-full max-w-[320px] rounded-2xl object-cover"
             />
@@ -93,7 +49,7 @@ function Index() {
               <em className="text-muted-foreground">from first screen to connected system.</em>
             </p>
           </Reveal>
-          <Reveal immediate className="hidden md:block">
+          <Reveal delay={120} className="hidden md:block">
             <div className="mt-20 grid items-end gap-8 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0 max-w-4xl">
                 <h1 className="font-display text-6xl leading-[0.95] tracking-tight text-foreground md:text-8xl">
@@ -101,8 +57,7 @@ function Index() {
                   <em className="text-muted-foreground">and the systems that connect them.</em>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                  Storefronts, operational platforms, and AI-assisted software — built from UI to
-                  database and API integration.
+                  Storefronts, websites and software — designed with care, built to be used.
                 </p>
               </div>
               <a
@@ -146,8 +101,6 @@ function Index() {
       ))}
 
       <ExperienceSection />
-
-      <SelectedWorksSection />
 
       <CapabilitiesSection />
 
@@ -200,36 +153,16 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
             <CollectionHeader c={c} dark />
           </Reveal>
           <Reveal delay={100} className="mt-16 grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
-            <Link
-              to="/work/$slug"
-              params={{ slug: first.slug }}
-              className="group group/image relative block"
-            >
+            <Link to="/work/$slug" params={{ slug: first.slug }} className="group relative block">
               <Screen
                 shot={first.cover}
                 className="transition-transform duration-700 group-hover:-translate-y-1"
               />
-              {first.repoUrl && <RepoHoverBubble />}
+              <ProjectHoverBubble hasRepo={Boolean(first.repoUrl)} />
             </Link>
             <div>
               <h3 className="font-display text-4xl text-background">{first.name}</h3>
               <p className="mt-4 text-background/65">{first.summary}</p>
-              <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label="Technologies used">
-                {first.stack.map((tool) => (
-                  <li
-                    key={tool.name}
-                    className="inline-flex size-7 items-center justify-center rounded-md bg-background/90 p-1"
-                    title={tool.name}
-                  >
-                    <img
-                      src={tool.icon}
-                      alt={tool.name}
-                      loading="lazy"
-                      className="size-4 shrink-0"
-                    />
-                  </li>
-                ))}
-              </ul>
               <Link
                 to="/work/$slug"
                 params={{ slug: first.slug }}
@@ -255,19 +188,6 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
             <p className="font-display text-3xl italic text-tint-ink">"{first.tagline}"</p>
             <h3 className="mt-8 text-lg font-medium text-foreground">{first.name}</h3>
             <p className="mt-2 text-muted-foreground">{first.summary}</p>
-            <ul className="mt-4 flex flex-wrap items-center gap-2.5" aria-label="Technologies used">
-              {first.stack.map((tool) => (
-                <li key={tool.name}>
-                  <img
-                    src={tool.icon}
-                    alt={tool.name}
-                    title={tool.name}
-                    loading="lazy"
-                    className="size-4.5 shrink-0 opacity-85 transition-opacity hover:opacity-100"
-                  />
-                </li>
-              ))}
-            </ul>
             <Link
               to="/work/$slug"
               params={{ slug: first.slug }}
@@ -279,13 +199,13 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
           <Link
             to="/work/$slug"
             params={{ slug: first.slug }}
-            className="group group/image relative order-1 block rounded-2xl bg-tint p-4 md:order-2 md:p-10"
+            className="group relative order-1 block rounded-2xl bg-tint p-4 md:order-2 md:p-10"
           >
             <Screen
               shot={first.cover}
               className="transition-transform duration-700 group-hover:scale-[1.01]"
             />
-            {first.repoUrl && <RepoHoverBubble />}
+            <ProjectHoverBubble hasRepo={Boolean(first.repoUrl)} />
           </Link>
         </Reveal>
       </section>
@@ -301,137 +221,9 @@ function CollectionBlock({ collection: c }: { collection: Collection }) {
           <CollectionHeader c={c} />
         </Reveal>
         <Reveal delay={100} className="mt-16">
-          {c.slug === "commerce" && items.length > 1 ? (
-            <CommerceShowcaseSlider items={items} />
-          ) : items.length > 1 ? (
-            <div className="grid gap-12 lg:grid-cols-2">
-              {items.map((item) => (
-                <ProjectCard key={item.slug} project={item} />
-              ))}
-            </div>
-          ) : (
-            <ProjectCard project={first} />
-          )}
+          <ProjectCard project={first} />
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function CommerceShowcaseSlider({ items }: { items: Project[] }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || items.length <= 1) return;
-    const id = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % items.length);
-    }, 5000);
-    return () => window.clearInterval(id);
-  }, [paused, items.length]);
-
-  const current = items[active] ?? items[0]!;
-
-  return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
-    >
-      <div className="overflow-hidden rounded-2xl bg-tint">
-        <div
-          className="flex transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-          style={{ transform: `translateX(-${active * 100}%)` }}
-        >
-          {items.map((item) => {
-            const isActive = item.slug === current.slug;
-            return (
-              <Link
-                key={item.slug}
-                to="/work/$slug"
-                params={{ slug: item.slug }}
-                tabIndex={isActive ? 0 : -1}
-                aria-hidden={!isActive}
-                className="group group/image relative block w-full shrink-0 p-4 md:p-8"
-              >
-                <Screen
-                  shot={item.cover}
-                  priority
-                  className="transition-transform duration-700 ease-out group-hover:scale-[1.01]"
-                />
-                {item.repoUrl && <RepoHoverBubble />}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              to="/work/$slug"
-              params={{ slug: current.slug }}
-              className="text-lg font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              {current.name}
-            </Link>
-            <ul className="flex flex-wrap items-center gap-2.5" aria-label="Technologies used">
-              {current.stack.map((tool) => (
-                <li key={tool.name}>
-                  <img
-                    src={tool.icon}
-                    alt={tool.name}
-                    title={tool.name}
-                    loading="eager"
-                    className="size-4.5 shrink-0 opacity-85 transition-opacity hover:opacity-100"
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="mt-1.5 text-sm text-muted-foreground">{current.summary}</p>
-          <div className="mt-4 flex items-center gap-3">
-            <div
-              className="flex items-center gap-2"
-              role="tablist"
-              aria-label="Shopify and E-commerce projects"
-            >
-              {items.map((item, i) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={active === i}
-                  aria-label={`Show ${item.name}`}
-                  onClick={() => setActive(i)}
-                  className={`h-1 cursor-pointer rounded-full transition-all duration-500 ${
-                    active === i
-                      ? "w-8 bg-foreground"
-                      : "w-3 bg-foreground/20 hover:bg-foreground/40"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
-        <Link
-          to="/work/$slug"
-          params={{ slug: current.slug }}
-          aria-label={`Open ${current.name}`}
-          className="mt-1 shrink-0 text-sm text-muted-foreground transition-transform hover:translate-x-1 hover:text-foreground"
-        >
-          →
-        </Link>
-      </div>
-    </div>
   );
 }

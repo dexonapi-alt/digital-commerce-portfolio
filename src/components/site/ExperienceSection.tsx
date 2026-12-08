@@ -57,7 +57,7 @@ const EXPERIENCE_DATA: ExperienceGroup[] = [
   },
   {
     id: "doctor-studios",
-    organization: "Doctor Studios",
+    organization: "Clasofied Inc.",
     totalDuration: "2 yrs 3 mos",
     location: "United States · Remote",
     logo: "doctor-studios",
@@ -68,7 +68,7 @@ const EXPERIENCE_DATA: ExperienceGroup[] = [
         employmentType: "Full-time",
         period: "Jan 2025 – Jul 2026 · 1 yr 7 mos",
         summary:
-          "Expanded from full-stack development into owning integrations, data quality, and automation across the systems Doctor Studios used to run daily operations.",
+          "Expanded from full-stack development into owning integrations, data quality, and automation across the systems Clasofied Inc. used to run daily operations.",
         highlightsTitle: "Key responsibilities & achievements",
         highlights: [
           "Built bidirectional REST API and webhook integrations linking the POS, WooCommerce, GoHighLevel, and supplier systems, supporting workflows involving 9,000+ customer profiles.",
@@ -88,7 +88,7 @@ const EXPERIENCE_DATA: ExperienceGroup[] = [
         employmentType: "Contract",
         period: "May 2024 – Jan 2025 · 9 mos",
         summary:
-          "Built and maintained production software for Doctor Studios, a US healthcare business. As the primary full-stack engineer, I worked closely with operations to keep its POS and related applications reliable during daily use.",
+          "Built and maintained production software for Clasofied Inc., a US healthcare business. As the primary full-stack engineer, I worked closely with operations to keep its POS and related applications reliable during daily use.",
         highlightsTitle: "Key responsibilities & achievements",
         highlights: [
           "Developed a POS platform using React, FastAPI, PostgreSQL, and Redis, supporting checkout, subscriptions, customers, products, inventory, and e-commerce.",
