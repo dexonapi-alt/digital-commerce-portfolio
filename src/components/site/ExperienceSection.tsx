@@ -26,113 +26,115 @@ interface ExperienceGroup {
   skills?: string;
 }
 
-const EXPERIENCE_DATA: ExperienceGroup[] = [
-  {
-    id: "present",
-    organization: "Independent Practice",
-    totalDuration: "Present",
-    location: "Remote",
-    logo: "dexon",
-    roles: [
-      {
-        id: "present-builder",
-        title: "Product, Software & Web Designer / Developer",
-        employmentType: "Independent · Present",
-        period: "Jul 2026 – Present",
-        summary:
-          "Prototype storefronts in Figma, design and build distinct brand experiences, and engineer role-scoped operations software (QualifyFlow) and salary-cycle AI finance software (PocketFlow) — owning the full build from UI to backend APIs, data models, and Vercel deployment.",
-        highlightsTitle: "Current storefronts, web craft & systems",
-        highlights: [
-          "VANTA (Shopify, apparel): editorial monochrome layout with serif display type and high-impact neutral photography; New Arrivals and Worn on Repeat product grids with color swatches and best-seller tags; collection filtering, a slide-out bag with live pricing and size selection, and a multi-step demo checkout. Fully mobile-optimized.",
-          "FORME Headwear (Shopify): editorial full-bleed hero, muted neutral palette, and a clean four-product lineup that keeps attention on the hats; variant views, slide-out bag, and header search.",
-          "Everloom (WordPress / WooCommerce): soft sage-and-cream palette, serif typography, and category-led browsing across Bedroom, Bath, and Kitchen, paired with editorial journal pages so the brand story sits next to the products.",
-          "Portfolio: designed and built as a showcase of the same craft, with serif display type and italic accents, warm off-white palette, a tinted backdrop per project, browser-frame mockups, scroll-through previews, and a responsive mobile layout.",
-          "QualifyFlow (role-scoped operations platform): FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, and React/Vite driver qualification platform featuring company-scoped RBAC, MFA, encrypted private evidence with a separate scan worker, 5-column CSV intake with formula-injection validation, and durable case-routing jobs.",
-          "PocketFlow (salary-cycle planner): Next.js 15, NestJS, Prisma, and PostgreSQL planner computing minimum paychecks and earliest safe purchase dates across recurring bills, paired with deterministic 1–12 month savings baselines and OpenRouter AI chat/insights with offline fallback.",
-        ],
-      },
-    ],
-    skills:
-      "Figma · FastAPI · SQLAlchemy · Next.js 15 · NestJS · PostgreSQL · Prisma · Redis · React · TypeScript · Shopify · WordPress",
-  },
-  {
-    id: "doctor-studios",
-    organization: "Clasofied Inc.",
-    totalDuration: "2 yrs 3 mos",
-    location: "United States · Remote",
-    logo: "doctor-studios",
-    roles: [
-      {
-        id: "ds-integration",
-        title: "Systems Integration Engineer",
-        employmentType: "Full-time",
-        period: "Jan 2025 – Jul 2026 · 1 yr 7 mos",
-        summary:
-          "Expanded from full-stack development into owning integrations, data quality, and automation across the systems Clasofied Inc. used to run daily operations.",
-        highlightsTitle: "Key responsibilities & achievements",
-        highlights: [
-          "Built bidirectional REST API and webhook integrations linking the POS, WooCommerce, GoHighLevel, and supplier systems, supporting workflows involving 9,000+ customer profiles.",
-          "Built and maintained a PHP-based supplier integration connecting multiple APIs, mapping external fields to internal product records.",
-          "Developed nightly reconciliation for 1,200+ products and services, validating supplier pricing and inventory and syncing updates across systems.",
-          "Built a drag-and-drop CSV bulk-import feature so operations could update existing products and inventory without manual, one-by-one entry, across physical products, services, and subscriptions.",
-          "Wrote Python scripts to clean and deduplicate customer and order records while preserving relationships.",
-          "Troubleshot sync failures across external APIs, application code, PostgreSQL, Redis, and logs.",
-          "Reduced recurring product and order operations from 3–5 hours to roughly 3–5 minutes.",
-        ],
-        closing:
-          "Worked directly with operations to identify repetitive workflows, resolve data mismatches, and keep integrations dependable in production.",
-      },
-      {
-        id: "ds-fullstack",
-        title: "Full Stack Developer",
-        employmentType: "Contract",
-        period: "May 2024 – Jan 2025 · 9 mos",
-        summary:
-          "Built and maintained production software for Clasofied Inc., a US healthcare business. As the primary full-stack engineer, I worked closely with operations to keep its POS and related applications reliable during daily use.",
-        highlightsTitle: "Key responsibilities & achievements",
-        highlights: [
-          "Developed a POS platform using React, FastAPI, PostgreSQL, and Redis, supporting checkout, subscriptions, customers, products, inventory, and e-commerce.",
-          "Built backend APIs, database logic, and Authorize.Net payment workflows across different product and subscription types.",
-          "Diagnosed production problems across frontend behavior, API requests, databases, Redis, and server logs.",
-          "Managed Linux/Ubuntu deployments using Docker, Nginx, Gunicorn, PM2, and SSH.",
-          "Reviewed and merged PRs, improved release processes with CI/CD, and contributed to security hardening across 12 production VMs using GCP and Cloudflare protections.",
-        ],
-        closing:
-          "Worked with the operations team to translate real business needs into production-ready application features.",
-      },
-    ],
-    skills:
-      "React.js · FastAPI · Python · PHP · PostgreSQL · Redis · WooCommerce · GoHighLevel · Docker · CI/CD",
-  },
-  {
-    id: "trides",
-    organization: "Trides",
-    location: "Dubai, United Arab Emirates · Remote",
-    logo: "trides",
-    roles: [
-      {
-        id: "trides-swe",
-        title: "Software Engineer",
-        employmentType: "Trides · Part-time",
-        period: "Sep 2023 – Jan 2024 · 5 mos",
-        location: "Dubai, United Arab Emirates · Remote",
-        summary:
-          "Built frontend and backend features for a production aviation planning and operations platform, focusing on transactional data integrity, live state sync, and failure-resilient APIs.",
-        highlightsTitle: "Technical highlights",
-        highlights: [
-          "Shipped full-stack workflows across Next.js, NestJS, TypeScript, PostgreSQL, Prisma, and Redis.",
-          "Implemented authentication, request validation, and WebSocket-based live client-server updates.",
-          "Used PostgreSQL/Prisma transactions where multi-step operations had to succeed or fail atomically, alongside Redis caching for latency-sensitive endpoints.",
-          "Applied idempotency keys, concurrency controls, and retry handling to prevent duplicate mutations under retried or failed requests.",
-          "Debugged issues across UI state, API handlers, database queries, and WebSocket communication through PR reviews and live production releases.",
-        ],
-      },
-    ],
-    skills: "TypeScript · Next.js · NestJS · PostgreSQL · Prisma · Redis · WebSockets",
-  },
-];
+export type ExperienceCompanyName = "Clasofied Inc." | "Doctor Studios";
 
-const ALL_ROLE_IDS = EXPERIENCE_DATA.flatMap((group) => group.roles.map((r) => r.id));
+function getExperienceData(companyName: ExperienceCompanyName): ExperienceGroup[] {
+  return [
+    {
+      id: "present",
+      organization: "Independent Practice",
+      totalDuration: "Present",
+      location: "Remote",
+      logo: "dexon",
+      roles: [
+        {
+          id: "present-builder",
+          title: "Product, Software & Web Designer / Developer",
+          employmentType: "Independent · Present",
+          period: "Jul 2026 – Present",
+          summary:
+            "Prototype storefronts in Figma, design and build distinct brand experiences, and engineer role-scoped operations software (QualifyFlow) and salary-cycle AI finance software (PocketFlow) — owning the full build from UI to backend APIs, data models, and Vercel deployment.",
+          highlightsTitle: "Current storefronts, web craft & systems",
+          highlights: [
+            "VANTA (Shopify, apparel): editorial monochrome layout with serif display type and high-impact neutral photography; New Arrivals and Worn on Repeat product grids with color swatches and best-seller tags; collection filtering, a slide-out bag with live pricing and size selection, and a multi-step demo checkout. Fully mobile-optimized.",
+            "FORME Headwear (Shopify): editorial full-bleed hero, muted neutral palette, and a clean four-product lineup that keeps attention on the hats; variant views, slide-out bag, and header search.",
+            "Everloom (WordPress / WooCommerce): soft sage-and-cream palette, serif typography, and category-led browsing across Bedroom, Bath, and Kitchen, paired with editorial journal pages so the brand story sits next to the products.",
+            "Portfolio: designed and built as a showcase of the same craft, with serif display type and italic accents, warm off-white palette, a tinted backdrop per project, browser-frame mockups, scroll-through previews, and a responsive mobile layout.",
+            "QualifyFlow (role-scoped operations platform): FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, and React/Vite driver qualification platform featuring company-scoped RBAC, MFA, encrypted private evidence with a separate scan worker, 5-column CSV intake with formula-injection validation, and durable case-routing jobs.",
+            "PocketFlow (salary-cycle planner): Next.js 15, NestJS, Prisma, and PostgreSQL planner computing minimum paychecks and earliest safe purchase dates across recurring bills, paired with deterministic 1–12 month savings baselines and OpenRouter AI chat/insights with offline fallback.",
+          ],
+        },
+      ],
+      skills:
+        "Figma · FastAPI · SQLAlchemy · Next.js 15 · NestJS · PostgreSQL · Prisma · Redis · React · TypeScript · Shopify · WordPress",
+    },
+    {
+      id: "doctor-studios",
+      organization: companyName,
+      totalDuration: "2 yrs 3 mos",
+      location: "United States · Remote",
+      logo: "doctor-studios",
+      roles: [
+        {
+          id: "ds-integration",
+          title: "Systems Integration Engineer",
+          employmentType: "Full-time",
+          period: "Jan 2025 – Jul 2026 · 1 yr 7 mos",
+          summary: `Expanded from full-stack development into owning integrations, data quality, and automation across the systems ${companyName} used to run daily operations.`,
+          highlightsTitle: "Key responsibilities & achievements",
+          highlights: [
+            "Built bidirectional REST API and webhook integrations linking the POS, WooCommerce, GoHighLevel, and supplier systems, supporting workflows involving 9,000+ customer profiles.",
+            "Built and maintained a PHP-based supplier integration connecting multiple APIs, mapping external fields to internal product records.",
+            "Developed nightly reconciliation for 1,200+ products and services, validating supplier pricing and inventory and syncing updates across systems.",
+            "Built a drag-and-drop CSV bulk-import feature so operations could update existing products and inventory without manual, one-by-one entry, across physical products, services, and subscriptions.",
+            "Wrote Python scripts to clean and deduplicate customer and order records while preserving relationships.",
+            "Troubleshot sync failures across external APIs, application code, PostgreSQL, Redis, and logs.",
+            "Reduced recurring product and order operations from 3–5 hours to roughly 3–5 minutes.",
+          ],
+          closing:
+            "Worked directly with operations to identify repetitive workflows, resolve data mismatches, and keep integrations dependable in production.",
+        },
+        {
+          id: "ds-fullstack",
+          title: "Full Stack Developer",
+          employmentType: "Contract",
+          period: "May 2024 – Jan 2025 · 9 mos",
+          summary: `Built and maintained production software for ${companyName}, a US healthcare business. As the primary full-stack engineer, I worked closely with operations to keep its POS and related applications reliable during daily use.`,
+          highlightsTitle: "Key responsibilities & achievements",
+          highlights: [
+            "Developed a POS platform using React, FastAPI, PostgreSQL, and Redis, supporting checkout, subscriptions, customers, products, inventory, and e-commerce.",
+            "Built backend APIs, database logic, and Authorize.Net payment workflows across different product and subscription types.",
+            "Diagnosed production problems across frontend behavior, API requests, databases, Redis, and server logs.",
+            "Managed Linux/Ubuntu deployments using Docker, Nginx, Gunicorn, PM2, and SSH.",
+            "Reviewed and merged PRs, improved release processes with CI/CD, and contributed to security hardening across 12 production VMs using GCP and Cloudflare protections.",
+          ],
+          closing:
+            "Worked with the operations team to translate real business needs into production-ready application features.",
+        },
+      ],
+      skills:
+        "React.js · FastAPI · Python · PHP · PostgreSQL · Redis · WooCommerce · GoHighLevel · Docker · CI/CD",
+    },
+    {
+      id: "trides",
+      organization: "Trides",
+      location: "Dubai, United Arab Emirates · Remote",
+      logo: "trides",
+      roles: [
+        {
+          id: "trides-swe",
+          title: "Software Engineer",
+          employmentType: "Trides · Part-time",
+          period: "Sep 2023 – Jan 2024 · 5 mos",
+          location: "Dubai, United Arab Emirates · Remote",
+          summary:
+            "Built frontend and backend features for a production aviation planning and operations platform, focusing on transactional data integrity, live state sync, and failure-resilient APIs.",
+          highlightsTitle: "Technical highlights",
+          highlights: [
+            "Shipped full-stack workflows across Next.js, NestJS, TypeScript, PostgreSQL, Prisma, and Redis.",
+            "Implemented authentication, request validation, and WebSocket-based live client-server updates.",
+            "Used PostgreSQL/Prisma transactions where multi-step operations had to succeed or fail atomically, alongside Redis caching for latency-sensitive endpoints.",
+            "Applied idempotency keys, concurrency controls, and retry handling to prevent duplicate mutations under retried or failed requests.",
+            "Debugged issues across UI state, API handlers, database queries, and WebSocket communication through PR reviews and live production releases.",
+          ],
+        },
+      ],
+      skills: "TypeScript · Next.js · NestJS · PostgreSQL · Prisma · Redis · WebSockets",
+    },
+  ];
+}
+
+const ALL_ROLE_IDS = ["present-builder", "ds-integration", "ds-fullstack", "trides-swe"];
 
 function OrganizationLogo({ logo }: { logo: ExperienceGroup["logo"] }) {
   if (logo === "doctor-studios") {
@@ -198,7 +200,12 @@ function OrganizationLogo({ logo }: { logo: ExperienceGroup["logo"] }) {
   );
 }
 
-export function ExperienceSection() {
+export function ExperienceSection({
+  companyName = "Clasofied Inc.",
+}: {
+  companyName?: ExperienceCompanyName;
+}) {
+  const experienceData = getExperienceData(companyName);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     "present-builder": true,
   });
@@ -257,7 +264,7 @@ export function ExperienceSection() {
             </div>
 
             <div className="divide-y divide-border">
-              {EXPERIENCE_DATA.map((group) => {
+              {experienceData.map((group) => {
                 const isGroupedRoles = group.roles.length > 1;
                 return (
                   <div key={group.id} className="px-6 py-8 md:px-10 md:py-10">
